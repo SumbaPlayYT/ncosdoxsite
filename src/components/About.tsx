@@ -21,7 +21,7 @@ export default function About() {
           <div className="lg:col-span-5 relative">
             <div className="relative aspect-[3/4] w-full max-w-[400px] lg:max-w-none mx-auto rounded-3xl overflow-hidden shadow-xl border-8 border-white bg-white">
               <Image
-                src="/images/shnarai_president.jpg"
+                src="/images/shnarai_president.webp"
                 alt="Шнарай и основатель COSDOX господин Хван Джин Ок"
                 fill
                 className="object-cover object-center"

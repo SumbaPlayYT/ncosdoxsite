@@ -138,9 +138,8 @@ export default function Footer() {
               </li>
               <li className="pt-2">
                 <a
-                  href="https://drive.google.com/file/d/1wTw6vR8L841FcH5bSVwrCqNdhVncuxbb/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/cosdox-catalog.pdf"
+                  download="Каталог COSDOX.pdf"
                   className="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-emerald-500 text-white rounded hover:bg-emerald-600 transition-colors"
                   id="footer-download-catalog"
                 >
