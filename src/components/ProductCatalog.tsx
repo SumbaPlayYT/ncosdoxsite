@@ -133,7 +133,7 @@ export default function ProductCatalog() {
                   </div>
 
                   <div className="pt-4 border-t border-sage-100 flex items-center justify-between gap-3">
-                    <span className="text-base font-serif font-bold text-sage-950 whitespace-nowrap">
+                    <span className="text-base font-sans font-semibold text-sage-950 whitespace-nowrap tabular-nums">
                       от {formatPrice(product.price)} ₸
                     </span>
                     <button
@@ -196,7 +196,7 @@ export default function ProductCatalog() {
                           {selectedProduct.subname}
                         </p>
                       )}
-                      <p className="text-xl font-serif font-bold text-emerald-700 mt-3">
+                      <p className="text-xl font-sans font-semibold text-emerald-700 mt-3 tabular-nums">
                         от {formatPrice(selectedProduct.price)} ₸
                       </p>
                     </div>

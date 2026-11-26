@@ -17,7 +17,7 @@
   --color-gold-600: #a88444;
 
   --font-serif: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-outfit), sans-serif;
+  --font-sans: var(--font-manrope), sans-serif;
   
   --animate-fade-in: fade-in 0.8s ease-out forwards;
   --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -35,11 +35,40 @@
 
 /* Custom base styles */
 body {
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--font-manrope), sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-playfair), Georgia, serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Playfair defaults to old-style figures ("15 600" jumps up and down);
+   use straight, even digits everywhere the serif face is used. */
+.font-serif,
+h1, h2, h3, h4, h5, h6 {
+  font-variant-numeric: lining-nums;
+}
+
+/* Bold Playfair is heavy in Cyrillic: soften it a notch site-wide. */
+.font-serif.font-bold,
+h1.font-bold, h2.font-bold, h3.font-bold {
+  font-weight: 600;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(197, 160, 89, 0.25);
+  color: #121d17;
+}
+
+:focus-visible {
+  outline: 2px solid #c5a059;
+  outline-offset: 3px;
 }
 
 /* Custom premium classes */

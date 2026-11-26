@@ -2,17 +2,18 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { 
   Sparkles, 
   MapPin, 
   UserCheck, 
   Factory, 
-  Award
+  Award,
+  ArrowRight
 } from "@/components/Icons";
 
 export default function Hero() {
-  const containerVariants: any = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -23,7 +24,7 @@ export default function Hero() {
     },
   };
 
-  const itemVariants: any = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
@@ -44,118 +45,94 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Hero Content Left - Brand Details */}
+          {/* Hero Content Left */}
           <motion.div
-            className="lg:col-span-7 space-y-6 text-left"
+            className="lg:col-span-7 space-y-8 text-left"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
-            {/* Top Premium Badge */}
+            {/* Top Badge */}
             <motion.div
               variants={itemVariants}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/8 border border-emerald-500/15 text-emerald-700 text-xs font-semibold uppercase tracking-wider font-sans"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 border border-gold-500/30 text-sage-800 text-[11px] font-semibold uppercase tracking-[0.18em] font-sans shadow-sm"
             >
-              <Sparkles className="w-3.5 h-3.5 text-gold-500 animate-pulse" />
-              <span>Официальные данные о бренде</span>
+              <Sparkles className="w-3.5 h-3.5 text-gold-500" />
+              <span>Официальный партнёр COSDOX в Казахстане</span>
             </motion.div>
 
             {/* Main Headline */}
-            <motion.div variants={itemVariants} className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl font-serif font-bold text-sage-950 leading-[1.2] tracking-tight">
-                О бренде <span className="text-emerald-500 font-serif">COSDOX</span>
+            <motion.div variants={itemVariants} className="space-y-5">
+              <h1 className="text-[2.5rem] sm:text-[3.4rem] lg:text-[3.6rem] font-serif font-bold text-sage-950 leading-[1.05]">
+                Корейская нанокосметика{" "}
+                <span className="italic font-medium text-emerald-500">COSDOX</span>
               </h1>
-              <div className="w-16 h-[3px] bg-emerald-500" />
+              <p className="max-w-xl text-base sm:text-lg text-sage-800/80 leading-relaxed font-sans">
+                Липосомальный уход из Южной Кореи с персональным подбором. Шнарай Байболова поможет собрать схему именно под вашу кожу и будет сопровождать на каждом этапе.
+              </p>
             </motion.div>
 
-            {/* Brand Detailed Stack */}
-            <div className="space-y-4 font-sans text-sm sm:text-base text-sage-800">
-              
-              {/* 1. COSDOX в Казахстане */}
-              <motion.div 
-                variants={itemVariants}
-                className="p-4 rounded-xl border border-sage-200/50 bg-white/70 backdrop-blur-sm shadow-sm flex gap-3.5 items-start hover:border-emerald-500/20 transition-all duration-300"
+            {/* CTAs */}
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3">
+              <a
+                href="#lead-form"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-emerald-500 text-white text-sm font-semibold tracking-wide shadow-lg shadow-emerald-500/20 hover:bg-emerald-600 transition-colors"
               >
-                <div className="w-9 h-9 rounded-lg bg-emerald-500/8 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <MapPin className="w-5 h-5 text-emerald-600" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-sm font-serif font-bold text-sage-950">
-                    COSDOX в Казахстане
-                  </h4>
-                  <p className="text-xs text-[#171717]/80 leading-relaxed font-light">
-                    Официальное представительство COSDOX в Казахстане — <strong>ТОО «COSDOX.KZ»</strong>, зарегистрированное в Алматы по адресу: ул. Богенбай батыра, 150. Руководитель представительства — Хван Джин Ок (Hwang Jin Ok).
-                  </p>
-                  <p className="text-xs text-[#171717]/80 leading-relaxed font-light">
-                    Партнёром COSDOX в Казахстане является <strong>Шнарай Байболова</strong>, что способствует развитию локального присутствия бренда и доступности продукции на рынке Казахстана.
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* 2. Штаб-квартира COSDOX */}
-              <motion.div 
-                variants={itemVariants}
-                className="p-4 rounded-xl border border-sage-200/50 bg-white/70 backdrop-blur-sm shadow-sm flex gap-3.5 items-start hover:border-emerald-500/20 transition-all duration-300"
+                Подобрать уход
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href="#catalog"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-sage-300 bg-white/60 text-sage-950 text-sm font-semibold tracking-wide hover:border-emerald-500 hover:text-emerald-600 transition-colors"
               >
-                <div className="w-9 h-9 rounded-lg bg-emerald-500/8 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Factory className="w-5 h-5 text-emerald-600" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-sm font-serif font-bold text-sage-950">
-                    Штаб-квартира COSDOX
-                  </h4>
-                  <p className="text-xs text-[#171717]/80 leading-relaxed font-light">
-                    Головной офис COSDOX расположен в Сеуле, Республика Корея: 서울특별시 동작구 남부순환로 2053 (사당동), 1–2 этаж. Это подтверждает официальное присутствие бренда в Южной Корее и его связь с головной компанией. Генеральный директор COSDOX — Hwang Jin Ok.
-                  </p>
-                </div>
-              </motion.div>
+                Смотреть каталог
+              </a>
+            </motion.div>
 
-              {/* 3. Генеральный директор */}
-              <motion.div 
-                variants={itemVariants}
-                className="p-4 rounded-xl border border-sage-200/50 bg-white/70 backdrop-blur-sm shadow-sm flex gap-3.5 items-start hover:border-emerald-500/20 transition-all duration-300"
-              >
-                <div className="w-9 h-9 rounded-lg bg-emerald-500/8 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <UserCheck className="w-5 h-5 text-emerald-600" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-sm font-serif font-bold text-sage-950">
-                    Генеральный директор
-                  </h4>
-                  <p className="text-xs text-[#171717]/80 leading-relaxed font-light">
-                    <strong>Hwang Jin Ok</strong> возглавляет COSDOX и участвует в формировании стратегии компании. Под его руководством бренд делает акцент на качестве продукции, инновационных разработках и расширении международного присутствия. Его подход основан на сочетании технологичности, научного подхода и философии осознанного ухода за кожей.
-                  </p>
-                </div>
-              </motion.div>
-
-            </div>
-
-            {/* Highlights Grid */}
-            <motion.div 
+            {/* Brand facts */}
+            <motion.div
               variants={itemVariants}
-              className="grid grid-cols-2 gap-4 pt-4 border-t border-sage-200/60"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-px rounded-2xl overflow-hidden border border-sage-200/70 bg-sage-200/70 shadow-sm"
             >
-              <div className="flex gap-2.5">
-                <Award className="w-4.5 h-4.5 text-[#c5a059] flex-shrink-0 mt-0.5" />
-                <div>
-                  <h5 className="text-[11px] font-semibold uppercase tracking-wider text-sage-950 font-sans">
-                    Категория бренда
-                  </h5>
-                  <p className="text-[11px] text-[#171717]/70 font-sans mt-0.5 leading-snug">
-                    Функциональная нанокосмецевтика
-                  </p>
-                </div>
+              <div className="bg-white/80 backdrop-blur-sm p-5 space-y-2">
+                <MapPin className="w-5 h-5 text-gold-500" />
+                <h3 className="text-[15px] font-serif font-bold text-sage-950">COSDOX в Казахстане</h3>
+                <p className="text-[13px] text-sage-800/75 leading-relaxed font-sans">
+                  Официальное представительство — <strong className="font-semibold text-sage-950">ТОО «COSDOX.KZ»</strong>, Алматы, ул. Богенбай батыра, 150. Партнёр в Казахстане — <strong className="font-semibold text-sage-950">Шнарай Байболова</strong>.
+                </p>
               </div>
-              <div className="flex gap-2.5">
-                <Award className="w-4.5 h-4.5 text-[#c5a059] flex-shrink-0 mt-0.5" />
-                <div>
-                  <h5 className="text-[11px] font-semibold uppercase tracking-wider text-sage-950 font-sans">
-                    Технологии
-                  </h5>
-                  <p className="text-[11px] text-[#171717]/70 font-sans mt-0.5 leading-snug">
-                    Липосомальная трансдермальная доставка
-                  </p>
-                </div>
+              <div className="bg-white/80 backdrop-blur-sm p-5 space-y-2">
+                <Factory className="w-5 h-5 text-gold-500" />
+                <h3 className="text-[15px] font-serif font-bold text-sage-950">Штаб-квартира в Сеуле</h3>
+                <p className="text-[13px] text-sage-800/75 leading-relaxed font-sans">
+                  Головной офис: 서울특별시 동작구 남부순환로 2053 (사당동), 1–2 этаж, Республика Корея.
+                </p>
+              </div>
+              <div className="bg-white/80 backdrop-blur-sm p-5 space-y-2">
+                <UserCheck className="w-5 h-5 text-gold-500" />
+                <h3 className="text-[15px] font-serif font-bold text-sage-950">Hwang Jin Ok</h3>
+                <p className="text-[13px] text-sage-800/75 leading-relaxed font-sans">
+                  Генеральный директор COSDOX и руководитель представительства. Делает ставку на качество, научный подход и осознанный уход за кожей.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Highlights */}
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-wrap gap-x-8 gap-y-3"
+            >
+              <div className="flex items-center gap-2.5">
+                <Award className="w-4 h-4 text-gold-500 flex-shrink-0" />
+                <p className="text-xs text-sage-800 font-sans">
+                  <span className="font-semibold uppercase tracking-wider">Категория:</span> функциональная нанокосмецевтика
+                </p>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Award className="w-4 h-4 text-gold-500 flex-shrink-0" />
+                <p className="text-xs text-sage-800 font-sans">
+                  <span className="font-semibold uppercase tracking-wider">Технология:</span> липосомальная трансдермальная доставка
+                </p>
               </div>
             </motion.div>
           </motion.div>
@@ -204,7 +181,7 @@ export default function Hero() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.8, type: "spring", stiffness: 100 }}
             >
-              <span className="text-2xl font-bold font-serif">100%</span>
+              <span className="text-2xl font-semibold font-sans">100%</span>
               <span className="text-[10px] uppercase font-semibold tracking-wider leading-none">
                 Оригинал
               </span>
