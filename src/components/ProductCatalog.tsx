@@ -6,6 +6,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles, ShoppingBag, Eye } from "@/components/Icons";
 import { PRODUCTS, Product, EXPERT_INFO } from "@/config";
 
+// "15600" -> "15 600" (non-breaking space, as in the printed catalog)
+const formatPrice = (value: number) =>
+  value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
 export default function ProductCatalog() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -128,7 +132,10 @@ export default function ProductCatalog() {
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-sage-100 flex items-center justify-end">
+                  <div className="pt-4 border-t border-sage-100 flex items-center justify-between gap-3">
+                    <span className="text-base font-serif font-bold text-sage-950 whitespace-nowrap">
+                      от {formatPrice(product.price)} ₸
+                    </span>
                     <button
                       onClick={() => setSelectedProduct(product)}
                       className="text-xs font-semibold uppercase tracking-wider text-[#c5a059] hover:text-emerald-600 transition-colors font-sans flex items-center gap-1"
@@ -189,6 +196,9 @@ export default function ProductCatalog() {
                           {selectedProduct.subname}
                         </p>
                       )}
+                      <p className="text-xl font-serif font-bold text-emerald-700 mt-3">
+                        от {formatPrice(selectedProduct.price)} ₸
+                      </p>
                     </div>
 
                     {/* Action Buttons */}
