@@ -6,13 +6,12 @@ import "./globals.css";
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -84,7 +83,7 @@ export default function RootLayout({
       lang="ru"
       className={`${playfair.variable} ${manrope.variable} h-full scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#fafaf6] text-[#171717] font-sans antialiased overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-paper text-ink font-sans antialiased overflow-x-hidden">
         {children}
       </body>
     </html>

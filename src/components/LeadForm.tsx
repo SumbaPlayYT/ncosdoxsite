@@ -1,17 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Send, Sparkles, MessageSquare, ShieldCheck } from "@/components/Icons";
+import Link from "next/link";
 import { EXPERT_INFO } from "@/config";
 
 export default function LeadForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    age: "",
-    city: "",
-    concern: "",
-  });
+  const [formData, setFormData] = useState({ name: "", age: "", city: "", concern: "" });
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -19,192 +13,104 @@ export default function LeadForm() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const openWhatsApp = () => {
+    const text = `Здравствуйте, Шнарай! Хочу записаться на индивидуальную консультацию по уходу за кожей.\n\nМои данные:\n• Имя: ${formData.name}\n• Возраст: ${formData.age} лет\n• Город: ${formData.city}\n• Мой вопрос / проблема кожи: ${formData.concern}`;
+    window.open(`${EXPERT_INFO.whatsappLink}?text=${encodeURIComponent(text)}`, "_blank");
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Construct rich text for WhatsApp
-    const text = `Здравствуйте, Шнарай! Хочу записаться на индивидуальную консультацию по уходу за кожей.\n\nМои данные:\n• Имя: ${formData.name}\n• Возраст: ${formData.age} лет\n• Город: ${formData.city}\n• Мой вопрос / проблема кожи: ${formData.concern}`;
-    
-    const whatsappUrl = `${EXPERT_INFO.whatsappLink}?text=${encodeURIComponent(text)}`;
-    
-    // Redirect to WhatsApp
-    window.open(whatsappUrl, "_blank");
+    openWhatsApp();
     setSubmitted(true);
   };
 
   return (
-    <section id="lead-form" className="py-20 sm:py-24 bg-white relative">
-      {/* Background design accents */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-gold-400/5 blur-[100px] pointer-events-none" />
+    <section id="lead-form" className="bg-mint py-20 sm:py-28">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-12 md:gap-x-8 gap-y-12 border-t border-ink/35 pt-6">
+          {/* Left: pitch */}
+          <div className="col-span-12 lg:col-span-5 flex flex-col">
+            <p className="label text-ink/60 flex items-center gap-2">
+              <span className="text-ink">07</span> / Персональный подбор
+            </p>
+            <h2 className="mt-6 text-[2.4rem] leading-[1] sm:text-6xl tracking-[-0.015em]">
+              Расскажите о коже — <span className="accent">остальное</span> подберём вместе
+            </h2>
+            <p className="mt-6 text-[17px] leading-relaxed text-ink-2 max-w-md">
+              Заполните короткую анкету: она откроется сообщением в WhatsApp, и Шнарай предложит пошаговую программу ухода COSDOX под ваши задачи.
+            </p>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Container with premium grid layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 rounded-3xl bg-sage-50/50 border border-sage-100 overflow-hidden shadow-2xl">
-          
-          {/* Column 1: Aesthetic / Value Proposition */}
-          <div className="lg:col-span-5 premium-gradient text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
-            {/* Grid overlay */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-            
-            <div className="space-y-6 relative z-10">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#c5a059] font-bold font-sans">
-                Индивидуальный разбор
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold leading-tight">
-                Начните путь к сияющей коже
-              </h3>
-              <p className="text-xs sm:text-sm text-sage-300 font-sans font-light leading-relaxed">
-                Заполните форму, и мы составим пошаговую персональную программу ухода COSDOX, которая решит именно ваши эстетические задачи.
-              </p>
-            </div>
-
-            <div className="space-y-4 pt-12 relative z-10 font-sans text-xs">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-emerald-400 flex-shrink-0">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">100% Конфиденциальность</h4>
-                  <p className="text-sage-400 text-[10px]">Ваши данные передаются только партнеру</p>
-                </div>
+            <dl className="mt-10 lg:mt-auto pt-6 grid grid-cols-2 gap-6 border-t border-ink/25 text-[14px]">
+              <div>
+                <dt className="label text-ink/60">Конфиденциально</dt>
+                <dd className="mt-1">Данные видит только партнёр</dd>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-emerald-400 flex-shrink-0">
-                  <MessageSquare className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">Быстрый ответ в WhatsApp</h4>
-                  <p className="text-sage-400 text-[10px]">Обычно я отвечаю в течение 30-60 минут</p>
-                </div>
+              <div>
+                <dt className="label text-ink/60">Ответ в WhatsApp</dt>
+                <dd className="mt-1">Обычно в течение 30–60 минут</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          {/* Column 2: Form element */}
-          <div className="lg:col-span-7 p-8 sm:p-10 text-left">
-            <h4 className="text-xl font-serif font-bold text-sage-950 mb-6">
-              Анкета для подбора ухода
-            </h4>
-
+          {/* Right: form */}
+          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
             {submitted ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="space-y-4 text-center py-12"
-              >
-                <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center mx-auto mb-4">
-                  <Sparkles className="w-8 h-8" />
-                </div>
-                <h5 className="text-lg font-serif font-bold text-sage-950">Заявка успешно сформирована!</h5>
-                <p className="text-sm text-[#171717]/70 font-sans leading-relaxed max-w-sm mx-auto">
-                  Вы перенаправлены в WhatsApp. Если чат не открылся автоматически, пожалуйста, нажмите кнопку ниже:
+              <div className="bg-paper rounded-[1.75rem] p-8 sm:p-12 space-y-5">
+                <span className="cross text-[28px]" aria-hidden />
+                <h3 className="text-3xl leading-tight">Заявка сформирована</h3>
+                <p className="text-ink-2 leading-relaxed">
+                  Мы открыли WhatsApp с вашим сообщением. Если чат не появился, нажмите кнопку ниже.
                 </p>
-                <button
-                  onClick={handleSubmit}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 text-white font-bold text-xs uppercase tracking-widest hover:bg-emerald-600 transition-colors mt-2"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  Открыть WhatsApp еще раз
+                <button onClick={openWhatsApp} className="btn btn-ink">
+                  Открыть WhatsApp ещё раз
                 </button>
-              </motion.div>
+              </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 font-sans text-sm">
-                
-                {/* Name */}
-                <div className="space-y-1.5">
-                  <label htmlFor="name" className="text-xs uppercase tracking-wider text-sage-800 font-bold block">
-                    Ваше имя *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Например, Асель"
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-sage-200 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sage-950 font-sans transition-all duration-200"
-                  />
+              <form onSubmit={handleSubmit} className="bg-paper rounded-[1.75rem] p-6 sm:p-10 space-y-8">
+                <div>
+                  <label htmlFor="name" className="label text-muted">01 — Имя</label>
+                  <input id="name" name="name" type="text" required value={formData.name} onChange={handleChange} placeholder="Например, Асель" className="field" />
                 </div>
-
-                {/* Age & City grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Age */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="age" className="text-xs uppercase tracking-wider text-sage-800 font-bold block">
-                      Возраст *
-                    </label>
-                    <input
-                      type="number"
-                      id="age"
-                      name="age"
-                      required
-                      min="12"
-                      max="100"
-                      value={formData.age}
-                      onChange={handleChange}
-                      placeholder="Например, 32"
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-sage-200 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sage-950 font-sans transition-all duration-200"
-                    />
+                <div className="grid sm:grid-cols-2 gap-8">
+                  <div>
+                    <label htmlFor="age" className="label text-muted">02 — Возраст</label>
+                    <input id="age" name="age" type="number" min="12" max="100" required value={formData.age} onChange={handleChange} placeholder="32" className="field" />
                   </div>
-                  {/* City */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="city" className="text-xs uppercase tracking-wider text-sage-800 font-bold block">
-                      Город проживания *
-                    </label>
-                    <input
-                      type="text"
-                      id="city"
-                      name="city"
-                      required
-                      value={formData.city}
-                      onChange={handleChange}
-                      placeholder="Например, Алматы"
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-sage-200 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sage-950 font-sans transition-all duration-200"
-                    />
+                  <div>
+                    <label htmlFor="city" className="label text-muted">03 — Город</label>
+                    <input id="city" name="city" type="text" required value={formData.city} onChange={handleChange} placeholder="Алматы" className="field" />
                   </div>
                 </div>
-
-                {/* Skin Concern / Question */}
-                <div className="space-y-1.5">
-                  <label htmlFor="concern" className="text-xs uppercase tracking-wider text-sage-800 font-bold block">
-                    Какие проблемы кожи вас беспокоят? *
-                  </label>
+                <div>
+                  <label htmlFor="concern" className="label text-muted">04 — Что беспокоит в коже</label>
                   <textarea
                     id="concern"
                     name="concern"
                     required
-                    rows={4}
+                    rows={3}
                     value={formData.concern}
                     onChange={handleChange}
-                    placeholder="Например: беспокоит сухость и мелкие морщинки вокруг глаз, хочу подобрать базовый липосомальный уход COSDOX..."
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-sage-200 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sage-950 font-sans transition-all duration-200 resize-none"
+                    placeholder="Сухость, мелкие морщинки у глаз, хочу базовый липосомальный уход…"
+                    className="field resize-none"
                   />
                 </div>
 
-                {/* Privacy Agreement statement */}
-                <p className="text-[10px] text-sage-500 leading-normal font-light">
-                  Нажимая кнопку, вы соглашаетесь с Политикой конфиденциальности и обработкой персональных данных.
-                </p>
-
-                {/* Action button */}
-                <button
-                  type="submit"
-                  id="lead-submit-btn"
-                  className="w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-emerald-500 text-white font-bold text-xs uppercase tracking-widest shadow hover:bg-emerald-600 hover:shadow-lg transition-all duration-300"
-                >
-                  <span>Отправить и открыть чат</span>
-                  <Send className="w-3.5 h-3.5" />
-                </button>
-
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-2">
+                  <p className="text-[12px] leading-snug text-muted max-w-[16rem]">
+                    Нажимая кнопку, вы соглашаетесь с{" "}
+                    <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+                      политикой конфиденциальности
+                    </Link>
+                    .
+                  </p>
+                  <button type="submit" id="lead-submit-btn" className="btn btn-ink">
+                    Отправить в WhatsApp <span aria-hidden>→</span>
+                  </button>
+                </div>
               </form>
             )}
           </div>
-
         </div>
-
       </div>
     </section>
   );

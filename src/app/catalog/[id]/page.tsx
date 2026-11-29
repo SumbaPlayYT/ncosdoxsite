@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ArrowRight, ChevronLeft, MapPin, ShoppingBag, Sparkles } from "@/components/Icons";
 import {
   CATEGORY_LABELS,
   EXPERT_INFO,
@@ -134,195 +133,141 @@ export default async function ProductPage({ params }: PageProps) {
 
       <Header />
 
-      <main className="flex-grow pt-28 pb-20 bg-[#fafaf6]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="flex-grow pt-16 bg-paper">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
           {/* Breadcrumbs */}
           <nav
             aria-label="Хлебные крошки"
-            className="flex flex-wrap items-center gap-2 text-xs text-sage-800/70 font-sans mb-8"
+            className="flex flex-wrap items-center gap-2 py-5 border-b border-ink/15 label text-muted"
           >
-            <Link href="/" className="hover:text-emerald-600 transition-colors">
-              Главная
-            </Link>
-            <span>/</span>
-            <Link href="/#catalog" className="hover:text-emerald-600 transition-colors">
-              Каталог
-            </Link>
-            <span>/</span>
-            <span className="text-sage-950 font-medium">{product.name}</span>
+            <Link href="/" className="hover:text-ink">Главная</Link>
+            <span aria-hidden>/</span>
+            <Link href="/#catalog" className="hover:text-ink">Каталог</Link>
+            <span aria-hidden>/</span>
+            <span className="text-ink">{product.name}</span>
           </nav>
 
-          {/* Back link */}
-          <Link
-            href="/#catalog"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 hover:text-emerald-500 transition-colors mb-8"
-          >
-            <ChevronLeft className="w-4 h-4" />
-            Вернуться в каталог
-          </Link>
-
-          {/* Main Product Card */}
-          <div className="rounded-3xl bg-white border border-sage-100 shadow-sm p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-5">
-              <div className="relative aspect-square rounded-2xl bg-[#fafaf6] border border-sage-100 overflow-hidden">
+          <div className="grid grid-cols-12 md:gap-x-8 gap-y-10 py-10 sm:py-14">
+            {/* Image */}
+            <div className="col-span-12 lg:col-span-6">
+              <div className="relative aspect-square bg-white overflow-hidden rounded-2xl">
                 <Image
                   src={product.image}
                   alt={product.name}
                   fill
                   priority
-                  className="object-contain p-8"
-                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="object-contain p-10"
+                  sizes="(max-width: 1024px) 100vw, 620px"
                 />
                 {product.badge && (
-                  <span className="absolute top-4 left-4 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                    <Sparkles className="w-3 h-3 text-gold-400" />
+                  <span className="absolute top-4 left-4 label bg-clay text-white px-3 py-1.5 rounded-full">
                     {product.badge}
                   </span>
                 )}
               </div>
+              <Link href="/#catalog" className="mt-4 inline-flex label text-muted hover:text-ink">
+                ← Вернуться в каталог
+              </Link>
             </div>
 
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-2">
-                <span className="text-xs uppercase tracking-[0.2em] text-[#c5a059] font-bold font-sans">
-                  {categoryLabel}
-                </span>
-                <h1 className="text-3xl sm:text-4xl font-serif font-bold text-sage-950 leading-tight">
-                  {product.name}
-                </h1>
-                {product.subname && (
-                  <p className="text-xs uppercase tracking-widest text-sage-500 font-sans">
-                    {product.subname}
-                  </p>
-                )}
-                <p className="text-2xl font-sans font-semibold text-emerald-700 pt-2 tabular-nums">
-                  от {formatPrice(product.price)} ₸
-                </p>
-              </div>
-
-              <p className="text-sm sm:text-base text-[#171717]/80 leading-relaxed font-sans">
-                {product.description}
+            {/* Details */}
+            <div className="col-span-12 lg:col-span-6 flex flex-col">
+              <p className="label text-muted flex items-center gap-2">
+                <span className="cross" aria-hidden />
+                {categoryLabel}
               </p>
+              <h1 className="mt-4 text-[2.2rem] sm:text-5xl leading-[1.02] tracking-[-0.015em]">
+                {product.name}
+              </h1>
+              {product.subname && (
+                <p className="mt-3 text-lg text-muted">{product.subname}</p>
+              )}
 
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-emerald-500 text-white font-bold text-xs uppercase tracking-widest shadow hover:bg-emerald-600 transition-colors"
-                >
-                  <ShoppingBag className="w-4 h-4" />
-                  Заказать в WhatsApp
-                </a>
-                <Link
-                  href="/#lead-form"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-sage-200 bg-[#fafaf6] text-sage-950 font-bold text-xs uppercase tracking-widest hover:border-emerald-500 hover:text-emerald-700 transition-colors"
-                >
-                  Подобрать схему ухода
-                </Link>
-              </div>
-
-              <div className="space-y-5 pt-4 border-t border-sage-100 font-sans text-sm">
-                <div className="space-y-2">
-                  <h2 className="font-semibold uppercase tracking-wider text-sage-950 text-xs">
-                    Активные компоненты
-                  </h2>
-                  <div className="flex flex-wrap gap-2">
-                    {product.keyActives.map((active, index) => (
-                      <span
-                        key={index}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-500/5 text-emerald-800 border border-emerald-500/10 text-xs font-medium"
-                      >
-                        {active}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <h2 className="font-semibold uppercase tracking-wider text-sage-950 text-xs">
-                    Способ применения
-                  </h2>
-                  <p className="text-[#171717]/80 leading-relaxed font-light">
-                    {product.usage}
-                  </p>
-                </div>
-
-                <div className="space-y-1">
-                  <h2 className="font-semibold uppercase tracking-wider text-sage-950 text-xs">
-                    Ожидаемый результат
-                  </h2>
-                  <p className="text-emerald-700 leading-relaxed font-semibold">
-                    {product.result}
-                  </p>
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-ink/35 py-5">
+                <p className="font-mono text-2xl tabular-nums">от {formatPrice(product.price)} ₸</p>
+                <div className="flex flex-wrap gap-3">
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
+                    Заказать в WhatsApp <span aria-hidden>→</span>
+                  </a>
+                  <Link href="/#lead-form" className="btn btn-line">
+                    Подобрать схему
+                  </Link>
                 </div>
               </div>
 
-              {/* Office Info Box */}
-              <div className="p-5 rounded-2xl bg-[#fafaf6] border border-sage-100 flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                <div className="text-xs text-sage-800/80 leading-relaxed font-sans space-y-1">
-                  <p>
-                    <strong className="text-sage-950">
-                      Официальное представительство {EXPERT_INFO.companyName}
-                    </strong>{" "}
-                    — оригинальная продукция из Южной Кореи.
-                  </p>
-                  <p>
-                    <strong className="text-sage-950">Офис партнёра.</strong> Адрес:{" "}
-                    {EXPERT_INFO.officeAddress} (
-                    <a
-                      href={SITE_URL}
-                      className="text-emerald-700 underline hover:text-emerald-500 transition-colors"
-                    >
-                      cosdox.com.kz
-                    </a>
-                    ).
-                  </p>
+              <p className="mt-8 text-[17px] leading-[1.7] text-ink-2">{product.description}</p>
+
+              <dl className="mt-10 border-t border-ink/15">
+                <div className="grid grid-cols-12 gap-4 py-5 border-b border-ink/15">
+                  <dt className="col-span-12 sm:col-span-4 label text-muted pt-1">Активные компоненты</dt>
+                  <dd className="col-span-12 sm:col-span-8">
+                    <ul className="space-y-1.5">
+                      {product.keyActives.map((active) => (
+                        <li key={active} className="flex items-baseline gap-3">
+                          <span className="w-1.5 h-1.5 bg-clay shrink-0 translate-y-[-2px]" aria-hidden />
+                          {active}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
                 </div>
+                <div className="grid grid-cols-12 gap-4 py-5 border-b border-ink/15">
+                  <dt className="col-span-12 sm:col-span-4 label text-muted pt-1">Способ применения</dt>
+                  <dd className="col-span-12 sm:col-span-8 leading-relaxed text-ink-2">{product.usage}</dd>
+                </div>
+                <div className="grid grid-cols-12 gap-4 py-5 border-b border-ink/15">
+                  <dt className="col-span-12 sm:col-span-4 label text-muted pt-1">Ожидаемый результат</dt>
+                  <dd className="col-span-12 sm:col-span-8 leading-relaxed font-medium">{product.result}</dd>
+                </div>
+              </dl>
+
+              <div className="mt-8 bg-mint rounded-2xl p-5 text-[13px] leading-relaxed space-y-1">
+                <p>
+                  <strong className="font-medium">Официальное представительство {EXPERT_INFO.companyName}</strong> — оригинальная продукция из Южной Кореи.
+                </p>
+                <p>
+                  Офис: {EXPERT_INFO.officeAddress} (
+                  <a href={SITE_URL} className="underline underline-offset-2 hover:text-clay">cosdox.com.kz</a>).
+                </p>
               </div>
             </div>
           </div>
 
           {/* Related Products */}
           {relatedProducts.length > 0 && (
-            <section className="mt-16">
-              <h2 className="text-2xl font-serif font-bold text-sage-950 mb-6">
-                Другие средства категории «{categoryLabel}»
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <section className="pb-20 sm:pb-28">
+              <div className="flex items-end justify-between gap-4 border-t border-ink/35 pt-6 mb-8">
+                <h2 className="text-2xl sm:text-3xl tracking-tight">
+                  Ещё в категории <span className="accent">«{categoryLabel}»</span>
+                </h2>
+                <Link href="/#catalog" className="label text-muted hover:text-ink whitespace-nowrap">
+                  Весь каталог →
+                </Link>
+              </div>
+              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-ink/15 border border-ink/15">
                 {relatedProducts.map((item) => (
-                  <Link
-                    key={item.id}
-                    href={`/catalog/${item.id}`}
-                    className="group rounded-2xl bg-white border border-sage-100 p-5 flex flex-col justify-between hover:border-emerald-500/30 hover:shadow-lg transition-all"
-                  >
-                    <div className="relative aspect-square bg-[#fafaf6] rounded-xl mb-4 overflow-hidden">
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        fill
-                        className="object-contain p-4 group-hover:scale-105 transition-transform duration-300"
-                        sizes="300px"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-serif font-bold text-sage-950 group-hover:text-emerald-700 transition-colors">
+                  <li key={item.id} className="bg-paper">
+                    <Link href={`/catalog/${item.id}`} className="group flex flex-col h-full p-3 sm:p-4">
+                      <div className="relative aspect-square bg-white overflow-hidden rounded-2xl">
+                        <Image
+                          src={item.image}
+                          alt={item.name}
+                          fill
+                          className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.04]"
+                          sizes="(min-width: 1024px) 400px, 50vw"
+                        />
+                      </div>
+                      <h3 className="mt-4 text-[15px] sm:text-[17px] leading-snug tracking-tight group-hover:text-clay transition-colors">
                         {item.name}
                       </h3>
-                      <div className="mt-3 flex items-center justify-between text-sm">
-                        <span className="font-sans font-semibold text-sage-950 tabular-nums">
-                          от {formatPrice(item.price)} ₸
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#c5a059]">
-                          Подробнее
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </span>
+                      <div className="mt-auto pt-4 flex items-baseline justify-between">
+                        <span className="font-mono text-[13px] sm:text-[15px] tabular-nums">от {formatPrice(item.price)} ₸</span>
+                        <span className="text-ink/40 group-hover:text-clay transition-colors" aria-hidden>→</span>
                       </div>
-                    </div>
-                  </Link>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
         </div>

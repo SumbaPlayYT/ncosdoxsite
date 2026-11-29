@@ -1,202 +1,140 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, MessageSquare, Instagram } from "@/components/Icons";
+import { Menu, X } from "@/components/Icons";
 import { EXPERT_INFO } from "@/config";
+
+const navLinks = [
+  { label: "О бренде", href: "/#hero" },
+  { label: "Партнёр", href: "/#about" },
+  { label: "Технология", href: "/#science" },
+  { label: "Каталог", href: "/#catalog" },
+  { label: "Вопросы", href: "/#faq" },
+  { label: "Контакты", href: "/#contacts" },
+];
+
+const OFFICIAL_SITE = "https://www.cosdox.co.kr/ru/main/?setLang=kz";
 
 export default function Header() {
   const pathname = usePathname();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { label: "Главная", href: "/#hero" },
-    { label: "Обо мне", href: "/#about" },
-    { label: "Технология", href: "/#science" },
-    { label: "Каталог", href: "/#catalog" },
-    { label: "FAQ", href: "/#faq" },
-    { label: "Контакты", href: "/#contacts" },
-    { label: "Official site", href: "https://www.cosdox.co.kr/ru/main/?setLang=kz", external: true },
-  ];
+  }, [isOpen]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    setIsMobileMenuOpen(false);
+    setIsOpen(false);
     if (pathname === "/" && href.startsWith("/#")) {
       e.preventDefault();
-      const targetElement = document.querySelector(href.slice(1));
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: "smooth" });
-      }
+      document.querySelector(href.slice(1))?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-[#fafaf6]/80 backdrop-blur-md shadow-sm border-b border-sage-100 py-3"
-          : "bg-transparent py-5"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo Section */}
-          <Link href="/" className="flex flex-col">
-            <span className="text-xl font-bold tracking-widest text-emerald-500 font-serif">
-              COSDOX
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#c5a059] -mt-1 font-bold">
-              KAZAKHSTAN
+    <header className="fixed top-0 left-0 right-0 z-50 bg-paper border-b border-ink/15">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Wordmark */}
+          <Link href="/" className="flex items-center leading-none" aria-label="COSDOX Казахстан — на главную">
+            <span className="font-serif text-[19px] font-semibold tracking-[0.08em] text-ink whitespace-nowrap">
+              COSDOX <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-clay align-middle">Казахстан</span>
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
-            {navLinks.map((link) =>
-              link.external ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-medium text-[#171717]/85 hover:text-emerald-500 transition-colors duration-200"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                  className="text-sm font-medium text-[#171717]/85 hover:text-emerald-500 transition-colors duration-200"
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
+          {/* Desktop nav */}
+          <nav className="hidden xl:flex items-center gap-7 text-[14px]">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className="link whitespace-nowrap text-ink/80 hover:text-ink"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <a
+              href={OFFICIAL_SITE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link whitespace-nowrap text-ink/80 hover:text-ink"
+            >
+              cosdox.co.kr ↗
+            </a>
           </nav>
 
-          {/* Socials & CTA Button */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden xl:flex items-center gap-6">
             <a
-              href={EXPERT_INFO.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 text-emerald-500 hover:text-emerald-600 transition-colors"
-              aria-label="Instagram"
+              href={`tel:${EXPERT_INFO.phone.replace(/\s/g, "")}`}
+              className="font-mono text-[13px] text-ink/80 hover:text-clay transition-colors"
             >
-              <Instagram className="w-5 h-5" />
-            </a>
-            <a
-              href={EXPERT_INFO.whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 text-emerald-500 hover:text-emerald-600 transition-colors"
-              aria-label="WhatsApp"
-            >
-              <MessageSquare className="w-5 h-5" />
+              {EXPERT_INFO.phone}
             </a>
             <Link
               href="/#lead-form"
               onClick={(e) => handleLinkClick(e, "/#lead-form")}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-emerald-500 text-white font-medium text-xs tracking-wider uppercase hover:bg-emerald-600 hover:shadow-md transition-all duration-200"
+              className="btn btn-ink !py-3 !px-5"
               id="header-cta-btn"
             >
               Консультация
             </Link>
           </div>
 
-          {/* Mobile Menu Burger Toggle */}
-          <div className="md:hidden flex items-center space-x-2">
-            <a
-              href={EXPERT_INFO.whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 text-emerald-500"
-              aria-label="WhatsApp"
-            >
-              <MessageSquare className="w-5.5 h-5.5" />
-            </a>
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-[#171717] hover:text-emerald-500 focus:outline-none"
-              aria-expanded={isMobileMenuOpen}
-              aria-label="Toggle Menu"
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setIsOpen((v) => !v)}
+            className="xl:hidden -mr-2 p-2 text-ink"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Закрыть меню" : "Открыть меню"}
+          >
+            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Nav Overlay Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden bg-[#fafaf6] border-b border-sage-100 shadow-lg absolute top-full left-0 right-0 py-6 px-6 flex flex-col space-y-4 animate-fade-in">
-          {navLinks.map((link) =>
-            link.external ? (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-base font-semibold text-[#171717] hover:text-emerald-500 transition-colors py-2 border-b border-sage-50"
-              >
-                {link.label}
-              </a>
-            ) : (
+      {/* Mobile menu: full screen sheet */}
+      {isOpen && (
+        <div className="xl:hidden fixed inset-x-0 top-16 bottom-0 bg-paper animate-fade-in flex flex-col px-5 sm:px-8 pb-8 overflow-y-auto">
+          <nav className="flex flex-col border-t border-ink/15">
+            {navLinks.map((link, i) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="text-base font-semibold text-[#171717] hover:text-emerald-500 transition-colors py-2 border-b border-sage-50"
+                className="flex items-baseline gap-4 py-4 border-b border-ink/15 text-[28px] font-medium tracking-tight text-ink"
               >
+                <span className="label text-muted w-6">{String(i + 1).padStart(2, "0")}</span>
                 {link.label}
               </Link>
-            )
-          )}
-          <div className="flex items-center space-x-4 pt-4 justify-between">
-            <div className="flex items-center space-x-3">
-              <a
-                href={EXPERT_INFO.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-full bg-sage-50 text-emerald-500"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a
-                href={EXPERT_INFO.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-full bg-sage-50 text-emerald-500"
-                aria-label="WhatsApp"
-              >
-                <MessageSquare className="w-5 h-5" />
-              </a>
-            </div>
-            <Link
-              href="/#lead-form"
-              onClick={(e) => handleLinkClick(e, "/#lead-form")}
-              className="flex-1 text-center bg-emerald-500 text-white py-3 rounded-full font-bold text-xs uppercase tracking-widest hover:bg-emerald-600 transition-colors"
+            ))}
+            <a
+              href={OFFICIAL_SITE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-baseline gap-4 py-4 border-b border-ink/15 text-[20px] text-muted"
             >
-              Консультация
-            </Link>
+              <span className="label w-6">↗</span>
+              Официальный сайт COSDOX
+            </a>
+          </nav>
+          <div className="mt-auto pt-8 space-y-3">
+            <a href={`tel:${EXPERT_INFO.phone.replace(/\s/g, "")}`} className="block font-mono text-lg text-ink">
+              {EXPERT_INFO.phone}
+            </a>
+            <div className="grid grid-cols-2 gap-3">
+              <a href={EXPERT_INFO.whatsappLink} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+                WhatsApp
+              </a>
+              <Link href="/#lead-form" onClick={(e) => handleLinkClick(e, "/#lead-form")} className="btn btn-ink">
+                Консультация
+              </Link>
+            </div>
           </div>
         </div>
       )}

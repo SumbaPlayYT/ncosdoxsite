@@ -1,60 +1,66 @@
 @import "tailwindcss";
 
+/*
+  COSDOX — soft palette
+  Warm cream paper, deep sage-green instead of black, and Mocha Mousse
+  (Pantone colour of the year 2025, still the beauty trend in 2026)
+  as the calm accent instead of red. Sage and blush are the light tints.
+*/
 @theme {
-  --color-sage-50: #f4f6f4;
-  --color-sage-100: #e8ece9;
-  --color-sage-200: #d7dedb;
-  --color-sage-300: #adbdb7;
-  --color-sage-800: #2a3c32;
-  --color-sage-950: #121d17;
-  --color-emerald-500: #0b4528;
-  --color-emerald-600: #093720;
-  --color-emerald-700: #072b19;
-  --color-cream: #fafaf6;
-  --color-cream-dark: #f2f2eb;
-  --color-gold-400: #d4b574;
-  --color-gold-500: #c5a059;
-  --color-gold-600: #a88444;
+  --color-paper: #f6f2ea;
+  --color-paper-2: #ece5d8;
+  --color-card: #fbf8f2;
+  --color-ink: #2a3a32;
+  --color-ink-2: #4a5750;
+  --color-muted: #7f857c;
+  --color-line: #ddd5c6;
+  --color-clay: #a47864;
+  --color-clay-dark: #8a6250;
+  --color-mint: #dde7d4;
+  --color-mint-dark: #b4c9a6;
+  --color-blush: #f1e2d8;
 
+  /* Legacy tokens mapped onto the palette */
+  --color-sage-50: #f6f2ea;
+  --color-sage-100: #ece5d8;
+  --color-sage-200: #ddd5c6;
+  --color-sage-300: #bcb6a8;
+  --color-sage-400: #979b90;
+  --color-sage-500: #7f857c;
+  --color-sage-800: #4a5750;
+  --color-sage-950: #2a3a32;
+  --color-emerald-500: #2a3a32;
+  --color-emerald-600: #4a5750;
+  --color-emerald-700: #2a3a32;
+  --color-gold-400: #a47864;
+  --color-gold-500: #a47864;
+  --color-gold-600: #8a6250;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-serif: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-manrope), sans-serif;
-  
-  --animate-fade-in: fade-in 0.8s ease-out forwards;
-  --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --font-mono: var(--font-manrope), system-ui, sans-serif;
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+html {
+  scroll-padding-top: 72px;
 }
 
-@keyframes slide-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Custom base styles */
 body {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+/* Prices, phone numbers: even-width digits */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 500;
   letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-/* Playfair defaults to old-style figures ("15 600" jumps up and down);
-   use straight, even digits everywhere the serif face is used. */
-.font-serif,
-h1, h2, h3, h4, h5, h6 {
   font-variant-numeric: lining-nums;
-}
-
-/* Bold Playfair is heavy in Cyrillic: soften it a notch site-wide. */
-.font-serif.font-bold,
-h1.font-bold, h2.font-bold, h3.font-bold {
-  font-weight: 600;
+  text-wrap: balance;
 }
 
 p {
@@ -62,58 +68,165 @@ p {
 }
 
 ::selection {
-  background: rgba(197, 160, 89, 0.25);
-  color: #121d17;
+  background: var(--color-clay);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid #c5a059;
+  outline: 2px solid var(--color-clay);
   outline-offset: 3px;
 }
 
-/* Custom premium classes */
-.premium-gradient {
-  background: linear-gradient(135deg, #0b4528 0%, #121d17 100%);
+@layer components {
+/* ---------- Small design-system pieces ---------- */
+
+/* Small caps label: section indices, captions, meta */
+.label {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.cream-gradient {
-  background: linear-gradient(180deg, #fafaf6 0%, #f2f2eb 100%);
+/* Serif italic accent word inside a sans headline */
+.accent {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
-.glass-panel {
-  background: rgba(250, 250, 246, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+/* The cross from the "Design Your Skin" poster, in the soft accent */
+.cross {
+  position: relative;
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  flex-shrink: 0;
+}
+.cross::before,
+.cross::after {
+  content: "";
+  position: absolute;
+  background: var(--color-clay);
+}
+.cross::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 26%;
+  transform: translateY(-50%);
+}
+.cross::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 26%;
+  transform: translateX(-50%);
 }
 
-.glass-panel-dark {
-  background: rgba(18, 29, 23, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-ink:hover {
+  background: var(--color-clay);
+}
+.btn-line {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+.btn-line:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.btn-paper:hover {
+  background: var(--color-clay);
+  color: #fff;
 }
 
-/* Custom scrollbars */
+/* Underline that grows on hover */
+.link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+.link:hover {
+  background-size: 100% 1px;
+}
+
+/* Form fields: underline only */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-ink);
+  padding: 0.7rem 0;
+  font-size: 1rem;
+  color: var(--color-ink);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field::placeholder {
+  color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+}
+.field:focus {
+  border-bottom-color: var(--color-clay);
+}
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #f4f6f4;
+  background: var(--color-paper);
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #adbdb7;
-  border-radius: 4px;
+  background: var(--color-line);
+  border: 2px solid var(--color-paper);
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #2a3c32;
+  background: var(--color-muted);
 }
 
-/* Scroll padding to avoid sticky nav overlapping section titles */
-html {
-  scroll-padding-top: 80px;
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
