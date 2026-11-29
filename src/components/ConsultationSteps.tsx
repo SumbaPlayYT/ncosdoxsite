@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { CONSULTATION_STEPS } from "@/config";
 import { User, ClipboardList, Sparkles, Box, CheckCircle } from "@/components/Icons";
 
@@ -14,7 +14,7 @@ export default function ConsultationSteps() {
     <CheckCircle key="4" className="w-5 h-5 text-white" />,
   ];
 
-  const containerVariants: any = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -22,7 +22,7 @@ export default function ConsultationSteps() {
     },
   };
 
-  const itemVariants: any = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,

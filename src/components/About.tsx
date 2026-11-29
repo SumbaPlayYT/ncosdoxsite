@@ -18,7 +18,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Side: Images & Visual Accents */}
-          <div className="lg:col-span-5 relative">
+          <div className="lg:col-span-5 space-y-4">
             <div className="relative aspect-[3/4] w-full max-w-[400px] lg:max-w-none mx-auto rounded-3xl overflow-hidden shadow-xl border-8 border-white bg-white">
               <Image
                 src="/images/shnarai_president.webp"
@@ -40,23 +40,25 @@ export default function About() {
               </div>
             </div>
 
-            {/* Float Premium Card */}
+            {/* Brand Philosophy Card (below photo so it never covers faces) */}
             <motion.div
-              className="absolute -top-6 -right-4 bg-emerald-500 text-white p-5 rounded-2xl shadow-xl hidden sm:block max-w-[200px] text-left border border-emerald-600"
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              className="w-full max-w-[400px] lg:max-w-none mx-auto bg-emerald-500 text-white p-5 rounded-2xl shadow-lg border border-emerald-600 flex items-start gap-4 text-left"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.6 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
             >
-              <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center mb-3">
+              <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
                 <Sparkles className="w-5 h-5 text-gold-400" />
               </div>
-              <p className="text-xs uppercase tracking-wider text-emerald-100 font-semibold font-sans">
-                Философия
-              </p>
-              <p className="text-sm font-serif font-medium mt-1 leading-snug">
-                «Здоровье изнутри отражается сиянием кожи снаружи»
-              </p>
+              <div>
+                <p className="text-xs uppercase tracking-wider text-emerald-100 font-semibold font-sans">
+                  Философия бренда
+                </p>
+                <p className="text-sm font-serif font-medium mt-1 leading-snug">
+                  «Осознанный уход раскрывает естественное сияние кожи»
+                </p>
+              </div>
             </motion.div>
           </div>
 
@@ -64,7 +66,7 @@ export default function About() {
           <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-left">
             <div className="space-y-3">
               <span className="text-xs uppercase tracking-[0.2em] text-[#c5a059] font-bold font-sans block">
-                Ваш партнер по красоте и здоровью
+                Ваш партнер по функциональному уходу за кожей
               </span>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-sage-950 leading-tight">
                 Позвольте представиться, <br />
@@ -83,26 +85,15 @@ export default function About() {
             </div>
 
             {/* Credential highlights */}
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-sage-200">
+            <div className="pt-4 border-t border-sage-200">
               <div className="flex gap-3">
                 <Award className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-sage-950 font-sans">
-                    Образование
+                    Медицинский стаж
                   </h4>
                   <p className="text-xs text-[#171717]/70 font-sans mt-0.5">
-                    Медицинское
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <Award className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-sage-950 font-sans">
-                    Специализация
-                  </h4>
-                  <p className="text-xs text-[#171717]/70 font-sans mt-0.5">
-                    Нано-космецевтика и иммунология
+                    Более 20 лет
                   </p>
                 </div>
               </div>

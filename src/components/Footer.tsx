@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ArrowUp, Phone, Mail, MapPin, Instagram, MessageSquare } from "@/components/Icons";
-import { EXPERT_INFO } from "@/config";
+import { EXPERT_INFO, SITE_URL } from "@/config";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -24,7 +25,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-sage-300 max-w-sm leading-relaxed mb-6">
-              Корейские нанотехнологии и липосомальный уход за кожей с заботой о вашем здоровье и качестве жизни. Красота, начинающаяся изнутри.
+              Корейские нанотехнологии и липосомальный уход за кожей с индивидуальным подбором и сопровождением.
             </p>
             <div className="flex space-x-4">
               <a
@@ -55,34 +56,29 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3 text-sm">
               <li>
-                <a href="#hero" className="text-sage-300 hover:text-[#c5a059] transition-colors">
+                <Link href="/#hero" className="text-sage-300 hover:text-[#c5a059] transition-colors">
                   Главная
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#about" className="text-sage-300 hover:text-[#c5a059] transition-colors">
+                <Link href="/#about" className="text-sage-300 hover:text-[#c5a059] transition-colors">
                   Обо мне
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#science" className="text-sage-300 hover:text-[#c5a059] transition-colors">
+                <Link href="/#science" className="text-sage-300 hover:text-[#c5a059] transition-colors">
                   Технологии
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#catalog" className="text-sage-300 hover:text-[#c5a059] transition-colors">
+                <Link href="/#catalog" className="text-sage-300 hover:text-[#c5a059] transition-colors">
                   Каталог продукции
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#testimonials" className="text-sage-300 hover:text-[#c5a059] transition-colors">
-                  Отзывы клиентов
-                </a>
-              </li>
-              <li>
-                <a href="#contacts" className="text-sage-300 hover:text-[#c5a059] transition-colors">
+                <Link href="/#contacts" className="text-sage-300 hover:text-[#c5a059] transition-colors">
                   Контакты
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="https://www.cosdox.co.kr/ru/main/?setLang=kz" target="_blank" rel="noopener noreferrer" className="text-sage-300 hover:text-[#c5a059] transition-colors">
@@ -132,9 +128,14 @@ export default function Footer() {
                   {EXPERT_INFO.email}
                 </a>
               </li>
-              <li className="flex items-center space-x-3 text-sage-300">
-                <MapPin className="w-4 h-4 text-[#c5a059] flex-shrink-0" />
-                <span>{EXPERT_INFO.location}</span>
+              <li className="flex items-start space-x-3 text-sage-300">
+                <MapPin className="w-4 h-4 text-[#c5a059] flex-shrink-0 mt-0.5" />
+                <div className="space-y-1 text-xs leading-relaxed">
+                  <div>
+                    Офис партнёра. Адрес: {EXPERT_INFO.officeAddress} (<a href={SITE_URL} className="text-[#c5a059] underline hover:text-white transition-colors">cosdox.com.kz</a>)
+                  </div>
+                  <div>Юридический адрес регистрации ({EXPERT_INFO.companyName}): {EXPERT_INFO.legalAddress}</div>
+                </div>
               </li>
               <li className="pt-2">
                 <a
@@ -157,8 +158,8 @@ export default function Footer() {
               &copy; {new Date().getFullYear()} Cosdox Казахстан. Сделано с заботой 💛
             </p>
             <div className="flex space-x-4 mt-2">
-              <a href="#privacy" className="hover:underline">Политика конфиденциальности</a>
-              <a href="#offer" className="hover:underline">Публичная оферта</a>
+              <Link href="/privacy" className="hover:underline">Политика конфиденциальности</Link>
+              <Link href="/offer" className="hover:underline">Публичная оферта</Link>
             </div>
           </div>
 

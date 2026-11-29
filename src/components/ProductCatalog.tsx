@@ -2,13 +2,16 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles, ShoppingBag, Eye } from "@/components/Icons";
-import { PRODUCTS, Product, EXPERT_INFO } from "@/config";
-
-// "15600" -> "15 600" (non-breaking space, as in the printed catalog)
-const formatPrice = (value: number) =>
-  value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+import {
+  CATEGORY_LABELS,
+  EXPERT_INFO,
+  formatPrice,
+  Product,
+  PRODUCTS,
+} from "@/config";
 
 export default function ProductCatalog() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -120,7 +123,9 @@ export default function ProductCatalog() {
                       </span>
                     </div>
                     <h3 className="text-lg font-serif font-bold text-sage-950 leading-snug group-hover:text-emerald-700 transition-colors">
-                      {product.name}
+                      <Link href={`/catalog/${product.id}`} className="hover:underline">
+                        {product.name}
+                      </Link>
                     </h3>
                     {product.subname && (
                       <p className="text-[11px] uppercase tracking-wider text-sage-500 -mt-1 font-sans">
@@ -136,12 +141,12 @@ export default function ProductCatalog() {
                     <span className="text-base font-sans font-semibold text-sage-950 whitespace-nowrap tabular-nums">
                       от {formatPrice(product.price)} ₸
                     </span>
-                    <button
-                      onClick={() => setSelectedProduct(product)}
+                    <Link
+                      href={`/catalog/${product.id}`}
                       className="text-xs font-semibold uppercase tracking-wider text-[#c5a059] hover:text-emerald-600 transition-colors font-sans flex items-center gap-1"
                     >
                       Подробнее &rarr;
-                    </button>
+                    </Link>
                   </div>
                 </div>
 
@@ -186,7 +191,7 @@ export default function ProductCatalog() {
                   <div className="md:col-span-7 space-y-6">
                     <div>
                       <span className="text-xs uppercase tracking-widest text-[#c5a059] font-bold font-sans">
-                        {categories.find(c => c.key === selectedProduct.category)?.label}
+                        {CATEGORY_LABELS[selectedProduct.category]}
                       </span>
                       <h3 className="text-2xl sm:text-3xl font-serif font-bold text-sage-950 leading-tight mt-1">
                         {selectedProduct.name}
@@ -241,6 +246,15 @@ export default function ProductCatalog() {
                       <div className="space-y-1">
                         <h4 className="font-semibold uppercase tracking-wider text-sage-950 text-xs">Ожидаемый результат:</h4>
                         <p className="text-emerald-700 leading-relaxed font-semibold">{selectedProduct.result}</p>
+                      </div>
+
+                      <div className="pt-2">
+                        <Link
+                          href={`/catalog/${selectedProduct.id}`}
+                          className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#c5a059] hover:text-emerald-600 transition-colors"
+                        >
+                          Открыть полную страницу товара &rarr;
+                        </Link>
                       </div>
                     </div>
 

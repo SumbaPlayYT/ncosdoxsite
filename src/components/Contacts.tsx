@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { EXPERT_INFO } from "@/config";
+import { MapPin } from "@/components/Icons";
+import { EXPERT_INFO, SITE_URL } from "@/config";
 
 export default function Contacts() {
   const contactMethods = [
@@ -113,8 +114,25 @@ export default function Contacts() {
           ))}
         </div>
 
-        {/* Official Website Banner */}
-        <div className="max-w-3xl mx-auto">
+        {/* Company Addresses & Official Website Banner */}
+        <div className="max-w-3xl mx-auto space-y-4">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#fafaf6] border border-sage-100 shadow-sm flex items-start gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+              <MapPin className="w-6 h-6 text-emerald-600" />
+            </div>
+            <div className="text-left space-y-1.5">
+              <h3 className="text-base font-serif font-bold text-sage-950">
+                Офис партнёра и реквизиты
+              </h3>
+              <p className="text-xs sm:text-sm text-sage-800/80 font-sans leading-relaxed">
+                <span className="font-semibold text-sage-950">Офис партнёра.</span> Адрес: {EXPERT_INFO.officeAddress} (<a href={SITE_URL} className="text-emerald-700 underline hover:text-emerald-500 transition-colors">cosdox.com.kz</a>).
+              </p>
+              <p className="text-xs sm:text-sm text-sage-800/80 font-sans leading-relaxed">
+                <span className="font-semibold text-sage-950">Юридический адрес регистрации ({EXPERT_INFO.companyName}):</span> {EXPERT_INFO.legalAddress}.
+              </p>
+            </div>
+          </div>
+
           <div className="p-6 sm:p-8 rounded-3xl bg-[#fafaf6] border border-sage-100 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 hover:shadow-md transition-shadow">
             <div className="flex items-center gap-4 text-left">
               <div className="w-12 h-12 rounded-full bg-[#c5a059]/10 flex items-center justify-center flex-shrink-0">

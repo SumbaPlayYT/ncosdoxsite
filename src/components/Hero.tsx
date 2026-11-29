@@ -11,6 +11,7 @@ import {
   Award,
   ArrowRight
 } from "@/components/Icons";
+import { EXPERT_INFO, SITE_URL } from "@/config";
 
 export default function Hero() {
   const containerVariants: Variants = {
@@ -68,7 +69,7 @@ export default function Hero() {
                 <span className="italic font-medium text-emerald-500">COSDOX</span>
               </h1>
               <p className="max-w-xl text-base sm:text-lg text-sage-800/80 leading-relaxed font-sans">
-                Липосомальный уход из Южной Кореи с персональным подбором. Шнарай Байболова поможет собрать схему именно под вашу кожу и будет сопровождать на каждом этапе.
+                Липосомальный уход из Южной Кореи с персональным подбором в Алматы и по всему Казахстану. Шнарай Байболова поможет собрать схему именно под вашу кожу и будет сопровождать на каждом этапе.
               </p>
             </motion.div>
 
@@ -98,7 +99,13 @@ export default function Hero() {
                 <MapPin className="w-5 h-5 text-gold-500" />
                 <h3 className="text-[15px] font-serif font-bold text-sage-950">COSDOX в Казахстане</h3>
                 <p className="text-[13px] text-sage-800/75 leading-relaxed font-sans">
-                  Официальное представительство — <strong className="font-semibold text-sage-950">ТОО «COSDOX.KZ»</strong>, Алматы, ул. Богенбай батыра, 150. Партнёр в Казахстане — <strong className="font-semibold text-sage-950">Шнарай Байболова</strong>.
+                  Компания зарегистрирована как <strong className="font-semibold text-sage-950">{EXPERT_INFO.companyName}</strong>.
+                </p>
+                <p className="text-[12px] text-sage-800/75 leading-relaxed font-sans">
+                  <strong className="font-semibold text-sage-950">Юридический адрес регистрации:</strong> {EXPERT_INFO.legalAddress}.
+                </p>
+                <p className="text-[12px] text-sage-800/75 leading-relaxed font-sans">
+                  <strong className="font-semibold text-sage-950">Офис партнёра.</strong> Адрес: {EXPERT_INFO.officeAddress} (<a href={SITE_URL} className="text-emerald-700 underline hover:text-emerald-500 transition-colors">cosdox.com.kz</a>). Партнёр в Казахстане — <strong className="font-semibold text-sage-950">{EXPERT_INFO.name}</strong>.
                 </p>
               </div>
               <div className="bg-white/80 backdrop-blur-sm p-5 space-y-2">
@@ -146,7 +153,7 @@ export default function Hero() {
               transition={{ duration: 1, ease: "easeOut" }}
             >
               <Image
-                src="https://www.cosdox.co.kr/img/about_img03.jpg"
+                src="/images/hero-cosdox.jpg"
                 alt="COSDOX корейская косметика"
                 fill
                 priority
@@ -166,10 +173,13 @@ export default function Hero() {
                   Официальное представительство в РК
                 </div>
                 <div className="text-sage-950 text-lg font-bold font-serif leading-tight">
-                  ТОО «COSDOX.KZ»
+                  {EXPERT_INFO.companyName}
                 </div>
-                <div className="text-sage-800 text-xs font-sans mt-1">
-                  г. Алматы, ул. Богенбай батыра, 150
+                <div className="text-sage-800 text-xs font-sans mt-1 leading-snug space-y-0.5">
+                  <div>Юр. адрес: {EXPERT_INFO.legalAddress}</div>
+                  <div>
+                    <span className="font-semibold text-sage-950">Офис партнёра.</span> Адрес: {EXPERT_INFO.officeAddress} (<a href={SITE_URL} className="text-emerald-700 underline hover:text-emerald-500 transition-colors">cosdox.com.kz</a>)
+                  </div>
                 </div>
               </motion.div>
             </motion.div>

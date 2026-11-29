@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import path from "path";
 
 const nextConfig: NextConfig = {
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
@@ -18,7 +20,7 @@ const nextConfig: NextConfig = {
     ],
   },
   turbopack: {
-    root: ".",
+    root: path.resolve(__dirname),
   },
   async redirects() {
     return [

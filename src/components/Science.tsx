@@ -9,7 +9,7 @@ export default function Science() {
     {
       icon: <Dna className="w-8 h-8 text-emerald-500" />,
       title: "Липосомальный транспорт",
-      description: "Активные вещества (пептиды, витамины) упакованы в микросферы - нанолипосомы. Они легко преодолевают липидный барьер кожи и высвобождают питательные элементы на уровне глубоких слоев дермы, повышая биодоступность в 10 раз.",
+      description: "Активные вещества (пептиды, витамины) упакованы в микросферы - нанолипосомы. Они легко преодолевают липидный барьер кожи и высвобождают питательные элементы на уровне глубоких слоев дермы, существенно повышая биодоступность активных компонентов.",
     },
     {
       icon: <Factory className="w-8 h-8 text-emerald-500" />,
@@ -43,7 +43,7 @@ export default function Science() {
             Секрет эффективности COSDOX
           </h2>
           <p className="text-sm sm:text-base text-sage-300 font-sans font-light leading-relaxed max-w-xl mx-auto">
-            В отличие от масс-маркета, который работает лишь на поверхности рогового слоя, COSDOX внедряет глубокие клеточные технологии нано-доставки.
+            COSDOX внедряет глубокие клеточные технологии нано-доставки активных компонентов.
           </p>
         </div>
 
@@ -84,42 +84,6 @@ export default function Science() {
             </motion.div>
           ))}
         </div>
-
-        {/* Comparative Illustration / Interactive Fact */}
-        <motion.div
-          className="mt-16 p-8 sm:p-10 rounded-3xl bg-white/5 border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-8"
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <div className="space-y-4 max-w-xl text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#c5a059]/20 text-[#c5a059] text-xs font-semibold uppercase tracking-wider font-sans">
-              Сравнительный анализ
-            </div>
-            <h3 className="text-2xl font-serif font-bold">Обычный крем VS Липосомальный COSDOX</h3>
-            <p className="text-sm text-sage-300 leading-relaxed font-sans font-light">
-              Молекулы коллагена и гиалуроновой кислоты в обычных кремах слишком велики (более 3000 кДа) и физически не могут преодолеть кожный барьер. Липосомы COSDOX имеют нано-размер (100–120 нм), проникают сквозь межклеточные промежутки и доставляют пептидные комплексы прямо к фибробластам для выработки собственного коллагена.
-            </p>
-          </div>
-          {/* Visual Percentage Circles */}
-          <div className="flex gap-8 justify-center flex-shrink-0">
-            <div className="flex flex-col items-center">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white/10 flex items-center justify-center relative">
-                <span className="text-2xl sm:text-3xl font-serif font-bold text-sage-400">8%</span>
-              </div>
-              <span className="text-xs text-sage-400 font-sans mt-3">Эффективность обычного крема</span>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-emerald-500 flex items-center justify-center relative bg-emerald-500/10 shadow-lg shadow-emerald-500/20">
-                {/* Circular glow */}
-                <div className="absolute inset-0 rounded-full border border-emerald-400/30 animate-ping pointer-events-none" />
-                <span className="text-2xl sm:text-3xl font-serif font-bold text-[#c5a059]">92%</span>
-              </div>
-              <span className="text-xs text-[#c5a059] font-sans font-semibold mt-3">Эффективность COSDOX</span>
-            </div>
-          </div>
-        </motion.div>
 
       </div>
     </section>
