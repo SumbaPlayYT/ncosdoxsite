@@ -1,24 +1,21 @@
 import React from "react";
-import { CONSULTATION_STEPS } from "@/config";
+import AccentText from "@/components/AccentText";
 import SectionHead from "@/components/SectionHead";
+import type { Lang } from "@/i18n/config";
+import { getContent } from "@/i18n/content";
+import { t } from "@/i18n/ui";
 
-export default function ConsultationSteps() {
+export default function ConsultationSteps({ lang = "ru" }: { lang?: Lang }) {
+  const ui = t(lang).steps;
+  const { steps } = getContent(lang);
+
   return (
     <section className="bg-card py-20 sm:py-28">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionHead
-          index="05"
-          label="Как мы работаем"
-          title={
-            <>
-              Пять шагов от заявки до <span className="accent">результата</span>
-            </>
-          }
-          intro="Ведение построено на внимании к деталям, точном подборе и регулярной обратной связи."
-        />
+        <SectionHead index="05" label={ui.label} title={<AccentText parts={ui.title} />} intro={ui.intro} />
 
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-ink/35">
-          {CONSULTATION_STEPS.map((step, idx) => (
+          {steps.map((step, idx) => (
             <li
               key={step.title}
               className="relative pt-6 pb-10 lg:pr-6 lg:[&:not(:first-child)]:pl-6 lg:[&:not(:last-child)]:border-r border-b lg:border-b-0 border-ink/15"

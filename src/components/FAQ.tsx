@@ -1,28 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
-import { FAQ_ITEMS } from "@/config";
+import AccentText from "@/components/AccentText";
 import SectionHead from "@/components/SectionHead";
+import type { Lang } from "@/i18n/config";
+import { getContent } from "@/i18n/content";
+import { t } from "@/i18n/ui";
 
-export default function FAQ() {
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
+export default function FAQ({ lang = "ru" }: { lang?: Lang }) {
+  const ui = t(lang).faq;
+  const { faq } = getContent(lang);
+  const [openId, setOpenId] = useState<string | null>(faq[0]?.id ?? null);
 
   return (
     <section id="faq" className="bg-paper py-20 sm:py-28">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionHead
-          index="06"
-          label="Вопросы"
-          title={
-            <>
-              Что обычно спрашивают <span className="accent">перед первым заказом</span>
-            </>
-          }
-        />
+        <SectionHead index="06" label={ui.label} title={<AccentText parts={ui.title} />} />
 
         <div className="grid grid-cols-12 md:gap-x-8">
           <div className="col-span-12 md:col-span-9 md:col-start-4 border-t border-ink/35">
-            {FAQ_ITEMS.map((item, idx) => {
+            {faq.map((item, idx) => {
               const isOpen = openId === item.id;
               return (
                 <div key={item.id} className="border-b border-ink/15">

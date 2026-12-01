@@ -2,18 +2,23 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import type { Lang } from "@/i18n/config";
+import { t } from "@/i18n/ui";
 
 interface YouTubeVideoPlayerProps {
   videoId?: string;
   startTime?: number;
   title?: string;
+  lang?: Lang;
 }
 
 export default function YouTubeVideoPlayer({
   videoId = "OKuEhhY_63M",
   startTime = 0,
   title = "Интервью: Здоровье, омоложение и нано-космецевтика COSDOX",
+  lang = "ru",
 }: YouTubeVideoPlayerProps) {
+  const ui = t(lang).video;
   const [isPlaying, setIsPlaying] = useState(false);
 
   const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?start=${startTime}&autoplay=1&rel=0`;
@@ -34,7 +39,7 @@ export default function YouTubeVideoPlayer({
           type="button"
           onClick={() => setIsPlaying(true)}
           className="group absolute inset-0 w-full h-full text-left"
-          aria-label={`Смотреть видео: ${title}`}
+          aria-label={`${ui.watch}: ${title}`}
         >
           <Image
             src={thumbnailUrl}
@@ -47,7 +52,7 @@ export default function YouTubeVideoPlayer({
 
           <span className="absolute left-5 right-5 bottom-5 sm:left-8 sm:right-8 sm:bottom-7 flex items-end justify-between gap-6">
             <span className="max-w-xl">
-              <span className="label text-paper/70 block mb-2">YouTube · Большое интервью</span>
+              <span className="label text-paper/70 block mb-2">{ui.badge}</span>
               <span className="block text-paper text-lg sm:text-2xl font-medium leading-snug tracking-tight">
                 {title}
               </span>

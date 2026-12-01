@@ -9,9 +9,14 @@ import FAQ from "@/components/FAQ";
 import LeadForm from "@/components/LeadForm";
 import Contacts from "@/components/Contacts";
 import Footer from "@/components/Footer";
-import { EXPERT_INFO, FAQ_ITEMS, PRODUCTS, SITE_URL } from "@/config";
+import { EXPERT_INFO, SITE_URL } from "@/config";
+import { HTML_LANG, localePath, type Lang } from "@/i18n/config";
+import { getContent } from "@/i18n/content";
 
-export default function Home() {
+export default function HomeView({ lang }: { lang: Lang }) {
+  const content = getContent(lang);
+  const homeUrl = `${SITE_URL}${localePath(lang, "/")}`;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -42,8 +47,9 @@ export default function Home() {
       },
       {
         "@type": "FAQPage",
-        "@id": `${SITE_URL}/#faq`,
-        mainEntity: FAQ_ITEMS.map((item) => ({
+        "@id": `${homeUrl}#faq`,
+        inLanguage: HTML_LANG[lang],
+        mainEntity: content.faq.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {
@@ -54,12 +60,12 @@ export default function Home() {
       },
       {
         "@type": "ItemList",
-        "@id": `${SITE_URL}/#catalog`,
-        name: "Каталог продукции COSDOX",
-        itemListElement: PRODUCTS.map((product, index) => ({
+        "@id": `${homeUrl}#catalog`,
+        name: lang === "kk" ? "COSDOX өнімдерінің каталогы" : "Каталог продукции COSDOX",
+        itemListElement: content.products.map((product, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          url: `${SITE_URL}/catalog/${product.id}`,
+          url: `${SITE_URL}${localePath(lang, `/catalog/${product.id}`)}`,
           name: product.name,
         })),
       },
@@ -75,40 +81,21 @@ export default function Home() {
         }}
       />
 
-      {/* Premium Header Sticky Nav */}
-      <Header />
+      <Header lang={lang} />
 
       <main className="flex-grow">
-        {/* Modern Split-Layout Hero */}
-        <Hero />
-
-        {/* In-depth Medical Story Bio */}
-        <About />
-
-        {/* Core Clinical Trust Badges */}
-        <TrustPanel />
-
-        {/* Advanced Liposomal & Factory Science Section */}
-        <Science />
-
-        {/* Filterable Products Grid Catalog */}
-        <ProductCatalog />
-
-        {/* Steps Chronological Path Timeline */}
-        <ConsultationSteps />
-
-        {/* Animated Framer Accordion FAQ */}
-        <FAQ />
-
-        {/* Dual Column WhatsApp Lead Capture */}
-        <LeadForm />
-
-        {/* Premium Contacts Section */}
-        <Contacts />
+        <Hero lang={lang} />
+        <About lang={lang} />
+        <TrustPanel lang={lang} />
+        <Science lang={lang} />
+        <ProductCatalog lang={lang} />
+        <ConsultationSteps lang={lang} />
+        <FAQ lang={lang} />
+        <LeadForm lang={lang} />
+        <Contacts lang={lang} />
       </main>
 
-      {/* Premium Dark Forest-Green Footer */}
-      <Footer />
+      <Footer lang={lang} />
     </>
   );
 }

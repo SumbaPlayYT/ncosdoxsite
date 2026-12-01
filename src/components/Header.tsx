@@ -4,22 +4,24 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "@/components/Icons";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { EXPERT_INFO } from "@/config";
-
-const navLinks = [
-  { label: "О бренде", href: "/#hero" },
-  { label: "Партнёр", href: "/#about" },
-  { label: "Технология", href: "/#science" },
-  { label: "Каталог", href: "/#catalog" },
-  { label: "Вопросы", href: "/#faq" },
-  { label: "Контакты", href: "/#contacts" },
-];
+import { localePath, type Lang } from "@/i18n/config";
+import { t } from "@/i18n/ui";
 
 const OFFICIAL_SITE = "https://www.cosdox.co.kr/ru/main/?setLang=kz";
 
-export default function Header() {
+export default function Header({ lang = "ru" }: { lang?: Lang }) {
+  const ui = t(lang).header;
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const home = localePath(lang, "/");
+
+  const navLinks = (["hero", "about", "science", "catalog", "faq", "contacts"] as const).map((id) => ({
+    label: ui.nav[id],
+    href: localePath(lang, `/#${id}`),
+  }));
+  const leadHref = localePath(lang, "/#lead-form");
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -30,20 +32,24 @@ export default function Header() {
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setIsOpen(false);
-    if (pathname === "/" && href.startsWith("/#")) {
+    const hashIndex = href.indexOf("#");
+    if (hashIndex !== -1 && pathname === home) {
       e.preventDefault();
-      document.querySelector(href.slice(1))?.scrollIntoView({ behavior: "smooth" });
+      document.querySelector(href.slice(hashIndex))?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-paper border-b border-ink/15">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 gap-4">
           {/* Wordmark */}
-          <Link href="/" className="flex items-center leading-none" aria-label="COSDOX Казахстан — на главную">
+          <Link href={home} className="flex items-center leading-none" aria-label={ui.homeAria}>
             <span className="font-serif text-[19px] font-semibold tracking-[0.08em] text-ink whitespace-nowrap">
-              COSDOX <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-clay align-middle">Казахстан</span>
+              COSDOX{" "}
+              <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-clay align-middle">
+                {ui.country}
+              </span>
             </span>
           </Link>
 
@@ -69,32 +75,36 @@ export default function Header() {
             </a>
           </nav>
 
-          <div className="hidden xl:flex items-center gap-6">
+          <div className="hidden xl:flex items-center gap-5">
+            <LanguageSwitcher lang={lang} />
             <a
               href={`tel:${EXPERT_INFO.phone.replace(/\s/g, "")}`}
-              className="font-mono text-[13px] text-ink/80 hover:text-clay transition-colors"
+              className="font-mono text-[13px] text-ink/80 hover:text-clay transition-colors whitespace-nowrap"
             >
               {EXPERT_INFO.phone}
             </a>
             <Link
-              href="/#lead-form"
-              onClick={(e) => handleLinkClick(e, "/#lead-form")}
+              href={leadHref}
+              onClick={(e) => handleLinkClick(e, leadHref)}
               className="btn btn-ink !py-3 !px-5"
               id="header-cta-btn"
             >
-              Консультация
+              {ui.cta}
             </Link>
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            onClick={() => setIsOpen((v) => !v)}
-            className="xl:hidden -mr-2 p-2 text-ink"
-            aria-expanded={isOpen}
-            aria-label={isOpen ? "Закрыть меню" : "Открыть меню"}
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Mobile: language + menu toggle */}
+          <div className="xl:hidden flex items-center gap-2">
+            <LanguageSwitcher lang={lang} />
+            <button
+              onClick={() => setIsOpen((v) => !v)}
+              className="-mr-2 p-2 text-ink"
+              aria-expanded={isOpen}
+              aria-label={isOpen ? ui.closeMenu : ui.openMenu}
+            >
+              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -120,7 +130,7 @@ export default function Header() {
               className="flex items-baseline gap-4 py-4 border-b border-ink/15 text-[20px] text-muted"
             >
               <span className="label w-6">↗</span>
-              Официальный сайт COSDOX
+              {ui.officialSiteMobile}
             </a>
           </nav>
           <div className="mt-auto pt-8 space-y-3">
@@ -131,8 +141,8 @@ export default function Header() {
               <a href={EXPERT_INFO.whatsappLink} target="_blank" rel="noopener noreferrer" className="btn btn-line">
                 WhatsApp
               </a>
-              <Link href="/#lead-form" onClick={(e) => handleLinkClick(e, "/#lead-form")} className="btn btn-ink">
-                Консультация
+              <Link href={leadHref} onClick={(e) => handleLinkClick(e, leadHref)} className="btn btn-ink">
+                {ui.cta}
               </Link>
             </div>
           </div>

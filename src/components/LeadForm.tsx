@@ -3,8 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { EXPERT_INFO } from "@/config";
+import AccentText from "@/components/AccentText";
+import type { Lang } from "@/i18n/config";
+import { t } from "@/i18n/ui";
 
-export default function LeadForm() {
+export default function LeadForm({ lang = "ru" }: { lang?: Lang }) {
+  const ui = t(lang).lead;
   const [formData, setFormData] = useState({ name: "", age: "", city: "", concern: "" });
   const [submitted, setSubmitted] = useState(false);
 
@@ -14,8 +18,7 @@ export default function LeadForm() {
   };
 
   const openWhatsApp = () => {
-    const text = `Здравствуйте, Шнарай! Хочу записаться на индивидуальную консультацию по уходу за кожей.\n\nМои данные:\n• Имя: ${formData.name}\n• Возраст: ${formData.age} лет\n• Город: ${formData.city}\n• Мой вопрос / проблема кожи: ${formData.concern}`;
-    window.open(`${EXPERT_INFO.whatsappLink}?text=${encodeURIComponent(text)}`, "_blank");
+    window.open(`${EXPERT_INFO.whatsappLink}?text=${encodeURIComponent(ui.message(formData))}`, "_blank");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -31,23 +34,21 @@ export default function LeadForm() {
           {/* Left: pitch */}
           <div className="col-span-12 lg:col-span-5 flex flex-col">
             <p className="label text-ink/60 flex items-center gap-2">
-              <span className="text-ink">07</span> / Персональный подбор
+              <span className="text-ink">07</span> / {ui.label}
             </p>
             <h2 className="mt-6 text-[2.4rem] leading-[1] sm:text-6xl tracking-[-0.015em]">
-              Расскажите о коже — <span className="accent">остальное</span> подберём вместе
+              <AccentText parts={ui.title} />
             </h2>
-            <p className="mt-6 text-[17px] leading-relaxed text-ink-2 max-w-md">
-              Заполните короткую анкету: она откроется сообщением в WhatsApp, и Шнарай предложит пошаговую программу ухода COSDOX под ваши задачи.
-            </p>
+            <p className="mt-6 text-[17px] leading-relaxed text-ink-2 max-w-md">{ui.text}</p>
 
             <dl className="mt-10 lg:mt-auto pt-6 grid grid-cols-2 gap-6 border-t border-ink/25 text-[14px]">
               <div>
-                <dt className="label text-ink/60">Конфиденциально</dt>
-                <dd className="mt-1">Данные видит только партнёр</dd>
+                <dt className="label text-ink/60">{ui.privateLabel}</dt>
+                <dd className="mt-1">{ui.privateText}</dd>
               </div>
               <div>
-                <dt className="label text-ink/60">Ответ в WhatsApp</dt>
-                <dd className="mt-1">Обычно в течение 30–60 минут</dd>
+                <dt className="label text-ink/60">{ui.replyLabel}</dt>
+                <dd className="mt-1">{ui.replyText}</dd>
               </div>
             </dl>
           </div>
@@ -57,32 +58,30 @@ export default function LeadForm() {
             {submitted ? (
               <div className="bg-paper rounded-[1.75rem] p-8 sm:p-12 space-y-5">
                 <span className="cross text-[28px]" aria-hidden />
-                <h3 className="text-3xl leading-tight">Заявка сформирована</h3>
-                <p className="text-ink-2 leading-relaxed">
-                  Мы открыли WhatsApp с вашим сообщением. Если чат не появился, нажмите кнопку ниже.
-                </p>
+                <h3 className="text-3xl leading-tight">{ui.doneTitle}</h3>
+                <p className="text-ink-2 leading-relaxed">{ui.doneText}</p>
                 <button onClick={openWhatsApp} className="btn btn-ink">
-                  Открыть WhatsApp ещё раз
+                  {ui.doneButton}
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="bg-paper rounded-[1.75rem] p-6 sm:p-10 space-y-8">
                 <div>
-                  <label htmlFor="name" className="label text-muted">01 — Имя</label>
-                  <input id="name" name="name" type="text" required value={formData.name} onChange={handleChange} placeholder="Например, Асель" className="field" />
+                  <label htmlFor="name" className="label text-muted">{ui.name}</label>
+                  <input id="name" name="name" type="text" required value={formData.name} onChange={handleChange} placeholder={ui.namePlaceholder} className="field" />
                 </div>
                 <div className="grid sm:grid-cols-2 gap-8">
                   <div>
-                    <label htmlFor="age" className="label text-muted">02 — Возраст</label>
+                    <label htmlFor="age" className="label text-muted">{ui.age}</label>
                     <input id="age" name="age" type="number" min="12" max="100" required value={formData.age} onChange={handleChange} placeholder="32" className="field" />
                   </div>
                   <div>
-                    <label htmlFor="city" className="label text-muted">03 — Город</label>
-                    <input id="city" name="city" type="text" required value={formData.city} onChange={handleChange} placeholder="Алматы" className="field" />
+                    <label htmlFor="city" className="label text-muted">{ui.city}</label>
+                    <input id="city" name="city" type="text" required value={formData.city} onChange={handleChange} placeholder={ui.cityPlaceholder} className="field" />
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="concern" className="label text-muted">04 — Что беспокоит в коже</label>
+                  <label htmlFor="concern" className="label text-muted">{ui.concern}</label>
                   <textarea
                     id="concern"
                     name="concern"
@@ -90,21 +89,21 @@ export default function LeadForm() {
                     rows={3}
                     value={formData.concern}
                     onChange={handleChange}
-                    placeholder="Сухость, мелкие морщинки у глаз, хочу базовый липосомальный уход…"
+                    placeholder={ui.concernPlaceholder}
                     className="field resize-none"
                   />
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-2">
                   <p className="text-[12px] leading-snug text-muted max-w-[16rem]">
-                    Нажимая кнопку, вы соглашаетесь с{" "}
+                    {ui.consentBefore}
                     <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
-                      политикой конфиденциальности
+                      {ui.consentLink}
                     </Link>
                     .
                   </p>
                   <button type="submit" id="lead-submit-btn" className="btn btn-ink">
-                    Отправить в WhatsApp <span aria-hidden>→</span>
+                    {ui.submit} <span aria-hidden>→</span>
                   </button>
                 </div>
               </form>

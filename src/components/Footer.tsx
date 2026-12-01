@@ -3,37 +3,41 @@
 import React from "react";
 import Link from "next/link";
 import { EXPERT_INFO, SITE_URL } from "@/config";
+import AccentText from "@/components/AccentText";
+import { localePath, type Lang } from "@/i18n/config";
+import { getContent } from "@/i18n/content";
+import { t } from "@/i18n/ui";
 
-const nav = [
-  { label: "О бренде", href: "/#hero" },
-  { label: "Партнёр", href: "/#about" },
-  { label: "Технология", href: "/#science" },
-  { label: "Каталог", href: "/#catalog" },
-  { label: "Вопросы", href: "/#faq" },
-  { label: "Контакты", href: "/#contacts" },
-];
+export default function Footer({ lang = "ru" }: { lang?: Lang }) {
+  const all = t(lang);
+  const ui = all.footer;
+  const content = getContent(lang);
 
-export default function Footer() {
+  const nav = (["hero", "about", "science", "catalog", "faq", "contacts"] as const).map((id) => ({
+    label: all.header.nav[id],
+    href: localePath(lang, `/#${id}`),
+  }));
+
   return (
     <footer className="bg-ink text-paper">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 pt-16 sm:pt-20">
         <div className="grid grid-cols-12 md:gap-x-8 gap-y-12 pb-14">
           <div className="col-span-12 md:col-span-5 space-y-6">
             <p className="text-2xl sm:text-3xl leading-tight tracking-tight max-w-sm">
-              Корейская нанокосметика и липосомальный уход — <span className="accent">с подбором и сопровождением</span>
+              <AccentText parts={ui.tagline} />
             </p>
             <a
               href="/cosdox-catalog.pdf?v=2026-11"
-              download="Каталог COSDOX.pdf"
+              download={all.catalog.pdfFileName}
               id="footer-download-catalog"
               className="btn btn-paper"
             >
-              <span aria-hidden>↓</span> Скачать каталог
+              <span aria-hidden>↓</span> {ui.download}
             </a>
           </div>
 
           <nav className="col-span-6 md:col-span-3 md:col-start-7">
-            <p className="label text-paper/50 mb-4">Разделы</p>
+            <p className="label text-paper/50 mb-4">{ui.sections}</p>
             <ul className="space-y-2 text-[15px]">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -51,7 +55,7 @@ export default function Footer() {
           </nav>
 
           <div className="col-span-6 md:col-span-3">
-            <p className="label text-paper/50 mb-4">Связь</p>
+            <p className="label text-paper/50 mb-4">{ui.contact}</p>
             <ul className="space-y-2 text-[15px]">
               <li>
                 <a href={`tel:${EXPERT_INFO.phone.replace(/\s/g, "")}`} className="link font-mono text-[14px]">
@@ -68,11 +72,11 @@ export default function Footer() {
 
         <div className="grid grid-cols-12 md:gap-x-8 gap-y-3 py-6 border-t border-paper/20 text-[12px] leading-relaxed text-paper/55">
           <p className="col-span-12 md:col-span-6">
-            Офис: {EXPERT_INFO.officeAddress} (
+            {ui.office}: {content.officeAddress} (
             <a href={SITE_URL} className="underline underline-offset-2 hover:text-paper">cosdox.com.kz</a>)
           </p>
           <p className="col-span-12 md:col-span-6">
-            Юридический адрес регистрации ({EXPERT_INFO.companyName}): {EXPERT_INFO.legalAddress}
+            {ui.legal} ({content.companyName}): {content.legalAddress}
           </p>
         </div>
       </div>
@@ -92,12 +96,12 @@ export default function Footer() {
 
       <div className="bg-ink border-t border-paper/20">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row gap-3 justify-between label text-paper/50">
-          <span>© {new Date().getFullYear()} COSDOX Казахстан</span>
-          <span className="flex gap-5">
-            <Link href="/privacy" className="hover:text-paper">Политика конфиденциальности</Link>
-            <Link href="/offer" className="hover:text-paper">Публичная оферта</Link>
+          <span>© {new Date().getFullYear()} {ui.copyright}</span>
+          <span className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/privacy" className="hover:text-paper">{ui.privacy}</Link>
+            <Link href="/offer" className="hover:text-paper">{ui.offer}</Link>
             <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} id="scroll-to-top-btn" className="hover:text-paper">
-              Наверх ↑
+              {ui.toTop}
             </button>
           </span>
         </div>

@@ -4,70 +4,80 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import {
-  CATEGORY_LABELS,
-  EXPERT_INFO,
-  formatPrice,
-  PRODUCTS,
-  SITE_URL,
-} from "@/config";
+import { EXPERT_INFO, formatPrice, PRODUCTS, SITE_URL } from "@/config";
+import { localePath, OG_LOCALE, priceFrom, type Lang } from "@/i18n/config";
+import { getContent } from "@/i18n/content";
+import { t } from "@/i18n/ui";
 
-type PageProps = {
-  params: Promise<{ id: string }>;
-};
-
-export function generateStaticParams() {
+export function productStaticParams() {
   return PRODUCTS.map((product) => ({ id: product.id }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { id } = await params;
-  const product = PRODUCTS.find((item) => item.id === id);
+function findProduct(lang: Lang, id: string) {
+  return getContent(lang).products.find((item) => item.id === id);
+}
+
+export function productMetadata(lang: Lang, id: string): Metadata {
+  const ui = t(lang).product;
+  const content = getContent(lang);
+  const product = findProduct(lang, id);
 
   if (!product) {
-    return { title: "Товар не найден" };
+    return { title: ui.notFound };
   }
 
-  const title = `${product.name} — купить в Алматы и Казахстане`;
-  const description = `${product.description} Цена от ${formatPrice(product.price)} ₸. Оригинальная продукция ${EXPERT_INFO.companyName} с персональным подбором ухода от ${EXPERT_INFO.name}.`;
+  const path = localePath(lang, `/catalog/${product.id}`);
+  const title = ui.metaTitle(product.name);
+  const description = ui.metaDescription(
+    product.description,
+    formatPrice(product.price),
+    content.companyName,
+    EXPERT_INFO.name
+  );
 
   return {
     title,
     description,
     alternates: {
-      canonical: `/catalog/${product.id}`,
+      canonical: path,
+      languages: {
+        ru: `/catalog/${product.id}`,
+        kk: localePath("kk", `/catalog/${product.id}`),
+        "x-default": `/catalog/${product.id}`,
+      },
     },
     openGraph: {
       title,
       description,
-      url: `${SITE_URL}/catalog/${product.id}`,
+      url: `${SITE_URL}${path}`,
+      locale: OG_LOCALE[lang],
       type: "website",
-      images: [
-        {
-          url: product.image,
-          alt: product.name,
-        },
-      ],
+      images: [{ url: product.image, alt: product.name }],
     },
   };
 }
 
-export default async function ProductPage({ params }: PageProps) {
-  const { id } = await params;
-  const product = PRODUCTS.find((item) => item.id === id);
+export default function ProductView({ lang, id }: { lang: Lang; id: string }) {
+  const all = t(lang);
+  const ui = all.product;
+  const content = getContent(lang);
+  const product = findProduct(lang, id);
 
   if (!product) {
     notFound();
   }
 
-  const categoryLabel = CATEGORY_LABELS[product.category];
+  const home = localePath(lang, "/");
+  const catalogHref = localePath(lang, "/#catalog");
+  const productUrl = `${SITE_URL}${localePath(lang, `/catalog/${product.id}`)}`;
+  const categoryLabel = content.categoryLabels[product.category];
   const whatsappHref = `${EXPERT_INFO.whatsappLink}?text=${encodeURIComponent(
-    `Здравствуйте, Шнарай! Хочу заказать или проконсультироваться по поводу продукта: "${product.name}${product.subname ? ` (${product.subname})` : ""}".`
+    ui.message(`${product.name}${product.subname ? ` (${product.subname})` : ""}`)
   )}`;
 
-  const relatedProducts = PRODUCTS.filter(
-    (item) => item.id !== product.id && item.category === product.category
-  ).slice(0, 3);
+  const relatedProducts = content.products
+    .filter((item) => item.id !== product.id && item.category === product.category)
+    .slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -77,46 +87,23 @@ export default async function ProductPage({ params }: PageProps) {
         name: product.name,
         alternateName: product.subname,
         description: product.description,
-        image: product.image.startsWith("http")
-          ? product.image
-          : `${SITE_URL}${product.image}`,
-        brand: {
-          "@type": "Brand",
-          name: "COSDOX",
-        },
+        image: product.image.startsWith("http") ? product.image : `${SITE_URL}${product.image}`,
+        brand: { "@type": "Brand", name: "COSDOX" },
         offers: {
           "@type": "Offer",
-          url: `${SITE_URL}/catalog/${product.id}`,
+          url: productUrl,
           priceCurrency: "KZT",
           price: product.price,
           availability: "https://schema.org/InStock",
-          seller: {
-            "@type": "Organization",
-            name: EXPERT_INFO.companyName,
-          },
+          seller: { "@type": "Organization", name: content.companyName },
         },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Главная",
-            item: SITE_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Каталог",
-            item: `${SITE_URL}/#catalog`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: product.name,
-            item: `${SITE_URL}/catalog/${product.id}`,
-          },
+          { "@type": "ListItem", position: 1, name: ui.home, item: `${SITE_URL}${home}` },
+          { "@type": "ListItem", position: 2, name: ui.catalog, item: `${SITE_URL}${catalogHref}` },
+          { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
         ],
       },
     ],
@@ -126,23 +113,21 @@ export default async function ProductPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <Header />
+      <Header lang={lang} />
 
       <main className="flex-grow pt-16 bg-paper">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
           {/* Breadcrumbs */}
           <nav
-            aria-label="Хлебные крошки"
+            aria-label={ui.breadcrumbsAria}
             className="flex flex-wrap items-center gap-2 py-5 border-b border-ink/15 label text-muted"
           >
-            <Link href="/" className="hover:text-ink">Главная</Link>
+            <Link href={home} className="hover:text-ink">{ui.home}</Link>
             <span aria-hidden>/</span>
-            <Link href="/#catalog" className="hover:text-ink">Каталог</Link>
+            <Link href={catalogHref} className="hover:text-ink">{ui.catalog}</Link>
             <span aria-hidden>/</span>
             <span className="text-ink">{product.name}</span>
           </nav>
@@ -165,8 +150,8 @@ export default async function ProductPage({ params }: PageProps) {
                   </span>
                 )}
               </div>
-              <Link href="/#catalog" className="mt-4 inline-flex label text-muted hover:text-ink">
-                ← Вернуться в каталог
+              <Link href={catalogHref} className="mt-4 inline-flex label text-muted hover:text-ink">
+                {ui.back}
               </Link>
             </div>
 
@@ -176,21 +161,17 @@ export default async function ProductPage({ params }: PageProps) {
                 <span className="cross" aria-hidden />
                 {categoryLabel}
               </p>
-              <h1 className="mt-4 text-[2.2rem] sm:text-5xl leading-[1.02] tracking-[-0.015em]">
-                {product.name}
-              </h1>
-              {product.subname && (
-                <p className="mt-3 text-lg text-muted">{product.subname}</p>
-              )}
+              <h1 className="mt-4 text-[2.2rem] sm:text-5xl leading-[1.02] tracking-[-0.015em]">{product.name}</h1>
+              {product.subname && <p className="mt-3 text-lg text-muted">{product.subname}</p>}
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-ink/35 py-5">
-                <p className="font-mono text-2xl tabular-nums">от {formatPrice(product.price)} ₸</p>
+                <p className="font-mono text-2xl tabular-nums">{priceFrom(lang, formatPrice(product.price))}</p>
                 <div className="flex flex-wrap gap-3">
                   <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
-                    Заказать в WhatsApp <span aria-hidden>→</span>
+                    {ui.order} <span aria-hidden>→</span>
                   </a>
-                  <Link href="/#lead-form" className="btn btn-line">
-                    Подобрать схему
+                  <Link href={localePath(lang, "/#lead-form")} className="btn btn-line">
+                    {ui.pickScheme}
                   </Link>
                 </div>
               </div>
@@ -199,7 +180,7 @@ export default async function ProductPage({ params }: PageProps) {
 
               <dl className="mt-10 border-t border-ink/15">
                 <div className="grid grid-cols-12 gap-4 py-5 border-b border-ink/15">
-                  <dt className="col-span-12 sm:col-span-4 label text-muted pt-1">Активные компоненты</dt>
+                  <dt className="col-span-12 sm:col-span-4 label text-muted pt-1">{ui.actives}</dt>
                   <dd className="col-span-12 sm:col-span-8">
                     <ul className="space-y-1.5">
                       {product.keyActives.map((active) => (
@@ -212,21 +193,21 @@ export default async function ProductPage({ params }: PageProps) {
                   </dd>
                 </div>
                 <div className="grid grid-cols-12 gap-4 py-5 border-b border-ink/15">
-                  <dt className="col-span-12 sm:col-span-4 label text-muted pt-1">Способ применения</dt>
+                  <dt className="col-span-12 sm:col-span-4 label text-muted pt-1">{ui.usage}</dt>
                   <dd className="col-span-12 sm:col-span-8 leading-relaxed text-ink-2">{product.usage}</dd>
                 </div>
                 <div className="grid grid-cols-12 gap-4 py-5 border-b border-ink/15">
-                  <dt className="col-span-12 sm:col-span-4 label text-muted pt-1">Ожидаемый результат</dt>
+                  <dt className="col-span-12 sm:col-span-4 label text-muted pt-1">{ui.result}</dt>
                   <dd className="col-span-12 sm:col-span-8 leading-relaxed font-medium">{product.result}</dd>
                 </div>
               </dl>
 
               <div className="mt-8 bg-mint rounded-2xl p-5 text-[13px] leading-relaxed space-y-1">
                 <p>
-                  <strong className="font-medium">Официальное представительство {EXPERT_INFO.companyName}</strong> — оригинальная продукция из Южной Кореи.
+                  <strong className="font-medium">{ui.official(content.companyName)}</strong> — {ui.original}
                 </p>
                 <p>
-                  Офис: {EXPERT_INFO.officeAddress} (
+                  {ui.office}: {content.officeAddress} (
                   <a href={SITE_URL} className="underline underline-offset-2 hover:text-clay">cosdox.com.kz</a>).
                 </p>
               </div>
@@ -238,16 +219,16 @@ export default async function ProductPage({ params }: PageProps) {
             <section className="pb-20 sm:pb-28">
               <div className="flex items-end justify-between gap-4 border-t border-ink/35 pt-6 mb-8">
                 <h2 className="text-2xl sm:text-3xl tracking-tight">
-                  Ещё в категории <span className="accent">«{categoryLabel}»</span>
+                  {ui.more} <span className="accent">«{categoryLabel}»</span>
                 </h2>
-                <Link href="/#catalog" className="label text-muted hover:text-ink whitespace-nowrap">
-                  Весь каталог →
+                <Link href={catalogHref} className="label text-muted hover:text-ink whitespace-nowrap">
+                  {ui.allCatalog}
                 </Link>
               </div>
               <ul className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-ink/15 border border-ink/15">
                 {relatedProducts.map((item) => (
                   <li key={item.id} className="bg-paper">
-                    <Link href={`/catalog/${item.id}`} className="group flex flex-col h-full p-3 sm:p-4">
+                    <Link href={localePath(lang, `/catalog/${item.id}`)} className="group flex flex-col h-full p-3 sm:p-4">
                       <div className="relative aspect-square bg-white overflow-hidden rounded-2xl">
                         <Image
                           src={item.image}
@@ -261,7 +242,9 @@ export default async function ProductPage({ params }: PageProps) {
                         {item.name}
                       </h3>
                       <div className="mt-auto pt-4 flex items-baseline justify-between">
-                        <span className="font-mono text-[13px] sm:text-[15px] tabular-nums">от {formatPrice(item.price)} ₸</span>
+                        <span className="font-mono text-[13px] sm:text-[15px] tabular-nums">
+                          {priceFrom(lang, formatPrice(item.price))}
+                        </span>
                         <span className="text-ink/40 group-hover:text-clay transition-colors" aria-hidden>→</span>
                       </div>
                     </Link>
@@ -273,7 +256,7 @@ export default async function ProductPage({ params }: PageProps) {
         </div>
       </main>
 
-      <Footer />
+      <Footer lang={lang} />
     </>
   );
 }

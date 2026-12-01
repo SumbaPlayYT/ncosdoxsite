@@ -1,23 +1,21 @@
 import React from "react";
-import { TRUST_CARDS } from "@/config";
+import AccentText from "@/components/AccentText";
 import SectionHead from "@/components/SectionHead";
+import type { Lang } from "@/i18n/config";
+import { getContent } from "@/i18n/content";
+import { t } from "@/i18n/ui";
 
-export default function TrustPanel() {
+export default function TrustPanel({ lang = "ru" }: { lang?: Lang }) {
+  const ui = t(lang).trust;
+  const { trustCards } = getContent(lang);
+
   return (
     <section className="bg-card py-20 sm:py-28">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionHead
-          index="02"
-          label="Почему доверяют"
-          title={
-            <>
-              Медицинский опыт и корейские <span className="accent">нанотехнологии</span> в одном подходе
-            </>
-          }
-        />
+        <SectionHead index="02" label={ui.label} title={<AccentText parts={ui.title} />} />
 
         <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-ink/15">
-          {TRUST_CARDS.map((card, idx) => (
+          {trustCards.map((card, idx) => (
             <li
               key={card.title}
               className="group border-r border-b border-ink/15 p-6 sm:p-8 min-h-[220px] flex flex-col justify-between gap-10 hover:bg-paper transition-colors"
