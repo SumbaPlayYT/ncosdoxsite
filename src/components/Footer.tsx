@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { EXPERT_INFO, SITE_URL } from "@/config";
+import { EXPERT_INFO, MAP_LINKS, SITE_URL } from "@/config";
 import AccentText from "@/components/AccentText";
 import { localePath, type Lang } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
@@ -18,11 +18,20 @@ export default function Footer({ lang = "ru" }: { lang?: Lang }) {
     href: localePath(lang, `/#${id}`),
   }));
 
+  /** Russian-only pages: brand landings and articles. */
+  const useful = [
+    { label: "Skindox (Скиндокс)", href: "/skindox" },
+    { label: "PERRIBLOOM", href: "/perribloom" },
+    { label: "Консультация", href: "/konsultaciya" },
+    { label: "Как купить", href: "/kak-kupit" },
+    { label: "Статьи об уходе", href: "/stati" },
+  ];
+
   return (
     <footer className="bg-ink text-paper">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 pt-16 sm:pt-20">
         <div className="grid grid-cols-12 md:gap-x-8 gap-y-12 pb-14">
-          <div className="col-span-12 md:col-span-5 space-y-6">
+          <div className="col-span-12 lg:col-span-4 space-y-6">
             <p className="text-2xl sm:text-3xl leading-tight tracking-tight max-w-sm">
               <AccentText parts={ui.tagline} />
             </p>
@@ -36,7 +45,7 @@ export default function Footer({ lang = "ru" }: { lang?: Lang }) {
             </a>
           </div>
 
-          <nav className="col-span-6 md:col-span-3 md:col-start-7">
+          <nav className="col-span-6 md:col-span-4 lg:col-span-2 lg:col-start-6">
             <p className="label text-paper/50 mb-4">{ui.sections}</p>
             <ul className="space-y-2 text-[15px]">
               {nav.map((item) => (
@@ -54,7 +63,20 @@ export default function Footer({ lang = "ru" }: { lang?: Lang }) {
             </ul>
           </nav>
 
-          <div className="col-span-6 md:col-span-3">
+          <nav className="col-span-6 md:col-span-4 lg:col-span-2">
+            <p className="label text-paper/50 mb-4">{lang === "kk" ? "Пайдалы (орыс тілінде)" : "Полезное"}</p>
+            <ul className="space-y-2 text-[15px]">
+              {useful.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="link text-paper/85 hover:text-paper">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="col-span-12 sm:col-span-6 md:col-span-4 lg:col-span-3">
             <p className="label text-paper/50 mb-4">{ui.contact}</p>
             <ul className="space-y-2 text-[15px]">
               <li>
@@ -67,8 +89,15 @@ export default function Footer({ lang = "ru" }: { lang?: Lang }) {
               <li><a href={EXPERT_INFO.tiktok} target="_blank" rel="noopener noreferrer" className="link text-paper/85">TikTok</a></li>
               <li><a href={`mailto:${EXPERT_INFO.email}`} className="link text-paper/85 break-all">{EXPERT_INFO.email}</a></li>
             </ul>
+            <p className="label text-paper/50 mt-6 mb-3">{ui.maps}</p>
+            <ul className="space-y-2 text-[15px]">
+              <li><a href={MAP_LINKS.twoGis} target="_blank" rel="noopener noreferrer" className="link text-paper/85">2GIS ↗</a></li>
+              <li><a href={MAP_LINKS.yandexMaps} target="_blank" rel="noopener noreferrer" className="link text-paper/85">{lang === "kk" ? "Яндекс Карталар ↗" : "Яндекс Карты ↗"}</a></li>
+            </ul>
           </div>
         </div>
+
+        <p className="py-6 border-t border-paper/20 text-[13px] leading-relaxed text-paper/70 max-w-[90ch]">{ui.about}</p>
 
         <div className="grid grid-cols-12 md:gap-x-8 gap-y-3 py-6 border-t border-paper/20 text-[12px] leading-relaxed text-paper/55">
           <p className="col-span-12 md:col-span-6">

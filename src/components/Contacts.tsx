@@ -48,6 +48,14 @@ export default function Contacts({ lang = "ru" }: { lang?: Lang }) {
                 </p>
               </div>
               <div>
+                <p className="label text-muted">{ui.hours}</p>
+                <p className="mt-2 text-[15px] leading-relaxed">
+                  {ui.hoursValue}
+                  <br />
+                  <span className="text-clay">{ui.free}</span>
+                </p>
+              </div>
+              <div>
                 <p className="label text-muted">{ui.legal} · {content.companyName}</p>
                 <p className="mt-2 text-[15px] leading-relaxed">{content.legalAddress}</p>
               </div>

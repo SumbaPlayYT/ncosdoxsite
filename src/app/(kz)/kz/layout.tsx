@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/config";
-import { manrope, playfairKazakh } from "../../fonts";
+import { manrope, playfairKazakh } from "./fonts";
 import "../../globals.css";
+import Analytics from "@/components/Analytics";
+import { siteVerification } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "COSDOX Қазақстан — Алматы мен Қазақстанда корей нанокосметикасын сатып алу",
+    default: "COSDOX (Косдокс) Қазақстан — Алматыда сатып алу, бағалар",
     template: "%s | COSDOX Қазақстан",
   },
   description:
-    "«COSDOX.KZ» ЖШС — Алматыдағы ресми өкілдік. Корейдің COSDOX, PERRIBLOOM және Skindox липосомалық нанокосметикасы; күтімді серіктес Шнарай Байболова жеке таңдайды (20 жылдан астам медициналық өтіл).",
+    "COSDOX (Косдокс) брендінің Қазақстандағы ресми серіктесі. COSDOX, Skindox және PERRIBLOOM корей косметикасы: бағалар, кеңес және Алматыда күтім таңдау.",
   keywords: [
     "COSDOX Қазақстан",
     "COSDOX Алматы сатып алу",
@@ -18,10 +20,13 @@ export const metadata: Metadata = {
     "липосомалық косметика Алматы",
     "PERRIBLOOM Қазақстан",
     "Skindox Қазақстан",
+    "Косдокс",
+    "Скиндокс",
     "Шнарай Байболова COSDOX",
     "тері күтімін жеке таңдау",
   ],
   authors: [{ name: "Шнарай Байболова" }],
+  verification: siteVerification,
   alternates: {
     canonical: "/kz",
     languages: {
@@ -50,10 +55,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/shnarai_president.webp",
+        url: "/images/og-cosdox.jpg",
         width: 1200,
         height: 630,
-        alt: "Шнарай Байболова және COSDOX негізін қалаушы Хван Джин Ок мырза",
+        alt: "COSDOX Қазақстан — Алматыдағы ресми серіктес",
       },
     ],
   },
@@ -62,7 +67,7 @@ export const metadata: Metadata = {
     title: "COSDOX Қазақстан — Алматыдағы корей нанокосметикасы",
     description:
       "«COSDOX.KZ» ЖШС ресми өкілдігі. COSDOX, PERRIBLOOM және Skindox липосомалық күтімі жеке таңдаумен.",
-    images: ["/images/shnarai_president.webp"],
+    images: ["/images/og-cosdox.jpg"],
   },
 };
 
@@ -75,6 +80,7 @@ export default function KazakhRootLayout({
     <html lang="kk" className={`${playfairKazakh.variable} ${manrope.variable} h-full scroll-smooth`}>
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans antialiased overflow-x-hidden">
         {children}
+        <Analytics />
       </body>
     </html>
   );

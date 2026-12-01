@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { EXPERT_INFO, formatPrice, PRODUCTS, SITE_URL } from "@/config";
+import { EXPERT_INFO, formatPrice, LINE_LABELS, PRODUCTS, SITE_URL } from "@/config";
 import { localePath, OG_LOCALE, priceFrom, type Lang } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
 import { t } from "@/i18n/ui";
@@ -19,7 +19,6 @@ function findProduct(lang: Lang, id: string) {
 
 export function productMetadata(lang: Lang, id: string): Metadata {
   const ui = t(lang).product;
-  const content = getContent(lang);
   const product = findProduct(lang, id);
 
   if (!product) {
@@ -29,14 +28,14 @@ export function productMetadata(lang: Lang, id: string): Metadata {
   const path = localePath(lang, `/catalog/${product.id}`);
   const title = ui.metaTitle(product.name);
   const description = ui.metaDescription(
-    product.description,
-    formatPrice(product.price),
-    content.companyName,
-    EXPERT_INFO.name
+    product.name,
+    product.volume,
+    formatPrice(product.price)
   );
 
   return {
-    title,
+    // Product names are long, so the short brand suffix replaces the layout template.
+    title: { absolute: `${title} | COSDOX` },
     description,
     alternates: {
       canonical: path,
@@ -52,6 +51,7 @@ export function productMetadata(lang: Lang, id: string): Metadata {
       url: `${SITE_URL}${path}`,
       locale: OG_LOCALE[lang],
       type: "website",
+      siteName: lang === "kk" ? "COSDOX Қазақстан" : "COSDOX Казахстан",
       images: [{ url: product.image, alt: product.name }],
     },
   };
@@ -87,15 +87,17 @@ export default function ProductView({ lang, id }: { lang: Lang; id: string }) {
         name: product.name,
         alternateName: product.subname,
         description: product.description,
+        category: categoryLabel,
+        size: product.volume,
         image: product.image.startsWith("http") ? product.image : `${SITE_URL}${product.image}`,
-        brand: { "@type": "Brand", name: "COSDOX" },
+        brand: { "@type": "Brand", name: "COSDOX", alternateName: ["Косдокс", "Skindox"] },
         offers: {
           "@type": "Offer",
           url: productUrl,
           priceCurrency: "KZT",
           price: product.price,
           availability: "https://schema.org/InStock",
-          seller: { "@type": "Organization", name: content.companyName },
+          seller: { "@id": `${SITE_URL}/#organization` },
         },
       },
       {
@@ -163,6 +165,10 @@ export default function ProductView({ lang, id }: { lang: Lang; id: string }) {
               </p>
               <h1 className="mt-4 text-[2.2rem] sm:text-5xl leading-[1.02] tracking-[-0.015em]">{product.name}</h1>
               {product.subname && <p className="mt-3 text-lg text-muted">{product.subname}</p>}
+              <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 label text-muted">
+                <span>{ui.volume}: <span className="text-ink">{product.volume}</span></span>
+                <span>{ui.line}: <span className="text-ink">{LINE_LABELS[product.line]}</span></span>
+              </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-ink/35 py-5">
                 <p className="font-mono text-2xl tabular-nums">{priceFrom(lang, formatPrice(product.price))}</p>
@@ -201,6 +207,15 @@ export default function ProductView({ lang, id }: { lang: Lang; id: string }) {
                   <dd className="col-span-12 sm:col-span-8 leading-relaxed font-medium">{product.result}</dd>
                 </div>
               </dl>
+
+              <section className="mt-10">
+                <h2 className="text-2xl tracking-tight">{ui.howToBuyTitle}</h2>
+                <div className="mt-3 space-y-3 text-[15px] leading-[1.7] text-ink-2">
+                  {ui.howToBuy(product.name, priceFrom(lang, formatPrice(product.price))).map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
+                </div>
+              </section>
 
               <div className="mt-8 bg-mint rounded-2xl p-5 text-[13px] leading-relaxed space-y-1">
                 <p>

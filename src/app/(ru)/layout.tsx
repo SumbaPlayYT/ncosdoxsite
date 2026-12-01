@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/config";
-import { manrope, playfairDisplay } from "../fonts";
+import { manrope, playfairDisplay } from "./fonts";
 import "../globals.css";
+import Analytics from "@/components/Analytics";
+import { siteVerification } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "COSDOX Kazakhstan — купить корейскую нанокосметику в Алматы и Казахстане",
-    template: "%s | COSDOX Kazakhstan",
+    default: "COSDOX (Косдокс) Казахстан — купить в Алматы, цены",
+    template: "%s | COSDOX Казахстан",
   },
   description:
-    "Официальное представительство ТОО «COSDOX.KZ» в Алматы. Корейская липосомальная нанокосметика COSDOX, PERRIBLOOM и Skindox с персональным подбором ухода от партнёра Шнарай Байболовой (20+ лет медицинского стажа).",
+    "Официальный партнёр COSDOX (Косдокс) в Казахстане. Корейская косметика COSDOX, Skindox и PERRIBLOOM: цены от 13 200 ₸, консультация и подбор ухода в Алматы.",
   keywords: [
+    "COSDOX",
+    "Косдокс",
     "COSDOX Казахстан",
-    "купить COSDOX Алматы",
-    "корейская нанокосметика COSDOX",
+    "Косдокс Казахстан",
+    "купить COSDOX",
+    "Косдокс купить",
+    "Skindox",
+    "Скиндокс",
+    "PERRIBLOOM",
+    "Косдокс консультация",
     "липосомальная косметика Алматы",
-    "PERRIBLOOM купить Казахстан",
-    "Skindox Казахстан",
-    "ТОО Косдокс.кз",
-    "Шнарай Байболова COSDOX",
-    "индивидуальный подбор ухода за кожей",
   ],
   authors: [{ name: "Шнарай Байболова" }],
+  verification: siteVerification,
   alternates: {
     canonical: "/",
     languages: {
@@ -42,28 +47,28 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "COSDOX Kazakhstan — корейская нанокосметика в Алматы и Казахстане",
+    title: "COSDOX (Косдокс) Казахстан — корейская косметика в Алматы",
     description:
-      "Оригинальная липосомальная косметика COSDOX, PERRIBLOOM и Skindox от ТОО «COSDOX.KZ» в Алматы. Персональный подбор ухода и сопровождение от Шнарай Байболовой.",
+      "Официальный партнёр COSDOX в Казахстане. COSDOX, Skindox и PERRIBLOOM с подбором ухода от Шнарай Байболовой.",
     url: SITE_URL,
-    siteName: "COSDOX Kazakhstan",
+    siteName: "COSDOX Казахстан",
     locale: "ru_KZ",
     type: "website",
     images: [
       {
-        url: "/images/shnarai_president.webp",
+        url: "/images/og-cosdox.jpg",
         width: 1200,
         height: 630,
-        alt: "Шнарай Байболова и основатель COSDOX господин Хван Джин Ок",
+        alt: "COSDOX Казахстан — официальный партнёр в Алматы",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "COSDOX Kazakhstan — корейская нанокосметика в Алматы",
+    title: "COSDOX (Косдокс) Казахстан — корейская косметика в Алматы",
     description:
-      "Официальное представительство ТОО «COSDOX.KZ». Липосомальный уход COSDOX, PERRIBLOOM и Skindox с персональным подбором.",
-    images: ["/images/shnarai_president.webp"],
+      "Официальный партнёр COSDOX в Казахстане. COSDOX, Skindox и PERRIBLOOM с подбором ухода.",
+    images: ["/images/og-cosdox.jpg"],
   },
 };
 
@@ -79,6 +84,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans antialiased overflow-x-hidden">
         {children}
+        <Analytics />
       </body>
     </html>
   );

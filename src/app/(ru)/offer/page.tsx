@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/offer",
   },
+  openGraph: {
+    title: "Публичная оферта — COSDOX Казахстан",
+    url: `${SITE_URL}/offer`,
+    siteName: "COSDOX Казахстан",
+    locale: "ru_KZ",
+    type: "website",
+    images: [{ url: "/images/og-cosdox.jpg", width: 1200, height: 630, alt: "COSDOX Казахстан" }],
+  },
 };
 
 export default function OfferPage() {

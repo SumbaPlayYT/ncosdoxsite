@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/privacy",
   },
+  openGraph: {
+    title: "Политика конфиденциальности — COSDOX Казахстан",
+    url: `${SITE_URL}/privacy`,
+    siteName: "COSDOX Казахстан",
+    locale: "ru_KZ",
+    type: "website",
+    images: [{ url: "/images/og-cosdox.jpg", width: 1200, height: 630, alt: "COSDOX Казахстан" }],
+  },
 };
 
 export default function PrivacyPage() {
