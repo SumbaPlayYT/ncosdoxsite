@@ -10,12 +10,12 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const BRAND_ALIASES = ["COSDOX", "Косдокс", "Cosdocs", "Skindox", "Скиндокс"];
 
 /**
- * Search-console ownership codes. Set them in Vercel → Settings → Environment
- * Variables, then redeploy: GOOGLE_SITE_VERIFICATION, YANDEX_VERIFICATION.
+ * Search-console ownership codes. They are public (they end up in the page
+ * HTML), so they live here; an env var of the same name overrides them.
  */
 export const siteVerification: Metadata["verification"] = {
   google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
-  yandex: process.env.YANDEX_VERIFICATION || undefined,
+  yandex: process.env.YANDEX_VERIFICATION || "e960933c01f57c48",
 };
 
 export function organizationSchema(lang: Lang) {
