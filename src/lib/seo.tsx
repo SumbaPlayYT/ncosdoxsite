@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EXPERT_INFO, MAP_LINKS, OPENING_HOURS, SITE_URL } from "@/config";
+import { EXPERT_INFO, MAP_LINKS, OFFICE_GEO, OPENING_HOURS, SITE_URL } from "@/config";
 import { HTML_LANG, type Lang } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
 
@@ -45,6 +45,8 @@ export function organizationSchema(lang: Lang) {
       addressLocality: "Алматы",
       addressCountry: "KZ",
     },
+    geo: { "@type": "GeoCoordinates", ...OFFICE_GEO },
+    hasMap: MAP_LINKS.googleMaps,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -67,6 +69,7 @@ export function organizationSchema(lang: Lang) {
       EXPERT_INFO.tiktok,
       MAP_LINKS.twoGis,
       MAP_LINKS.yandexMaps,
+      MAP_LINKS.googleMaps,
     ],
   };
 }

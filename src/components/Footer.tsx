@@ -93,6 +93,7 @@ export default function Footer({ lang = "ru" }: { lang?: Lang }) {
             <ul className="space-y-2 text-[15px]">
               <li><a href={MAP_LINKS.twoGis} target="_blank" rel="noopener noreferrer" className="link text-paper/85">2GIS ↗</a></li>
               <li><a href={MAP_LINKS.yandexMaps} target="_blank" rel="noopener noreferrer" className="link text-paper/85">{lang === "kk" ? "Яндекс Карталар ↗" : "Яндекс Карты ↗"}</a></li>
+              <li><a href={MAP_LINKS.googleMaps} target="_blank" rel="noopener noreferrer" className="link text-paper/85">Google Maps ↗</a></li>
             </ul>
           </div>
         </div>

@@ -3,10 +3,14 @@ export const SITE_URL = "https://cosdox.com.kz";
 /** Office hours: every day. Shown on the site and in schema.org. */
 export const OPENING_HOURS = { opens: "10:00", closes: "18:00" };
 
+/** Office location (from the Google Maps card). */
+export const OFFICE_GEO = { latitude: 43.2588192, longitude: 76.9368259 };
+
 /** Business listings of the Almaty office, used in schema.org sameAs and on the site. */
 export const MAP_LINKS = {
   twoGis: "https://2gis.kz/almaty/firm/70000001115255725",
   yandexMaps: "https://yandex.kz/maps/org/47046769961/",
+  googleMaps: "https://www.google.com/maps?cid=4230906857045244359",
 };
 
 export const formatPrice = (value: number) =>
