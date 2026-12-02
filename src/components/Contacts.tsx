@@ -23,7 +23,7 @@ export default function Contacts({ lang = "ru" }: { lang?: Lang }) {
   return (
     <section id="contacts" className="bg-paper py-20 sm:py-28">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionHead index="08" label={ui.label} title={<AccentText parts={ui.title} />} />
+        <SectionHead index="10" label={ui.label} title={<AccentText parts={ui.title} />} />
 
         <div className="grid grid-cols-12 md:gap-x-8 gap-y-12">
           {/* Phone + addresses */}

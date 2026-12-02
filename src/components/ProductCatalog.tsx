@@ -28,7 +28,7 @@ export default function ProductCatalog({ lang = "ru" }: { lang?: Lang }) {
   return (
     <section id="catalog" className="bg-paper py-20 sm:py-28">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionHead index="04" label={ui.label} title={<AccentText parts={ui.title} />} intro={ui.intro} />
+        <SectionHead index="06" label={ui.label} title={<AccentText parts={ui.title} />} intro={ui.intro} />
 
         {/* Filters + PDF */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
@@ -70,7 +70,7 @@ export default function ProductCatalog({ lang = "ru" }: { lang?: Lang }) {
                     src={product.image}
                     alt={product.name}
                     fill
-                    className="object-contain p-4 sm:p-6 transition-transform duration-500 group-hover:scale-[1.04]"
+                    className="object-contain p-1 sm:p-2 transition-transform duration-500 group-hover:scale-[1.04]"
                     sizes="(min-width: 1024px) 300px, 50vw"
                   />
                   {product.badge && (

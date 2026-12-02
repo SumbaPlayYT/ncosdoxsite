@@ -243,7 +243,7 @@ export default function SeoPageView({ page }: { page: SeoPage | Article }) {
                           src={item.image}
                           alt={item.name}
                           fill
-                          className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.04]"
+                          className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.04]"
                           sizes="(min-width: 1024px) 300px, 50vw"
                         />
                       </div>

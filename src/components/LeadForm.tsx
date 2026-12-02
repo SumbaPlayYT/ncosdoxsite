@@ -34,7 +34,7 @@ export default function LeadForm({ lang = "ru" }: { lang?: Lang }) {
           {/* Left: pitch */}
           <div className="col-span-12 lg:col-span-5 flex flex-col">
             <p className="label text-ink/60 flex items-center gap-2">
-              <span className="text-ink">07</span> / {ui.label}
+              <span className="text-ink">09</span> / {ui.label}
             </p>
             <h2 className="mt-6 text-[2.4rem] leading-[1] sm:text-6xl tracking-[-0.015em]">
               <AccentText parts={ui.title} />

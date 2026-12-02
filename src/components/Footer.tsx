@@ -115,7 +115,7 @@ export default function Footer({ lang = "ru" }: { lang?: Lang }) {
       <div className="overflow-hidden border-t border-paper/20">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
           <p
-            className="flex items-start font-serif font-semibold leading-[0.8] tracking-[-0.015em] text-paper select-none pt-6 -mb-[0.06em] text-[19vw] xl:text-[16rem]"
+            className="flex items-start font-serif font-semibold leading-[0.86] tracking-[-0.015em] text-paper select-none pt-6 pb-[0.06em] text-[19vw] xl:text-[16rem]"
             aria-hidden
           >
             COSDOX

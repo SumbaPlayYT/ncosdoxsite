@@ -12,7 +12,7 @@ export default function ConsultationSteps({ lang = "ru" }: { lang?: Lang }) {
   return (
     <section className="bg-card py-20 sm:py-28">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionHead index="05" label={ui.label} title={<AccentText parts={ui.title} />} intro={ui.intro} />
+        <SectionHead index="07" label={ui.label} title={<AccentText parts={ui.title} />} intro={ui.intro} />
 
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-ink/35">
           {steps.map((step, idx) => (

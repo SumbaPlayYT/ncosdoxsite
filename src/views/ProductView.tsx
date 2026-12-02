@@ -143,7 +143,7 @@ export default function ProductView({ lang, id }: { lang: Lang; id: string }) {
                   alt={product.name}
                   fill
                   priority
-                  className="object-contain p-10"
+                  className="object-contain p-4"
                   sizes="(max-width: 1024px) 100vw, 620px"
                 />
                 {product.badge && (
@@ -249,7 +249,7 @@ export default function ProductView({ lang, id }: { lang: Lang; id: string }) {
                           src={item.image}
                           alt={item.name}
                           fill
-                          className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.04]"
+                          className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.04]"
                           sizes="(min-width: 1024px) 400px, 50vw"
                         />
                       </div>

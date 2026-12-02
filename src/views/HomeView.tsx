@@ -3,6 +3,8 @@ import Hero from "@/components/Hero";
 import TrustPanel from "@/components/TrustPanel";
 import About from "@/components/About";
 import Science from "@/components/Science";
+import Production from "@/components/Production";
+import Certificates from "@/components/Certificates";
 import ProductCatalog from "@/components/ProductCatalog";
 import ConsultationSteps from "@/components/ConsultationSteps";
 import FAQ from "@/components/FAQ";
@@ -61,6 +63,8 @@ export default function HomeView({ lang }: { lang: Lang }) {
         <About lang={lang} />
         <TrustPanel lang={lang} />
         <Science lang={lang} />
+        <Production lang={lang} />
+        <Certificates lang={lang} />
         <ProductCatalog lang={lang} />
         <ConsultationSteps lang={lang} />
         <FAQ lang={lang} />
