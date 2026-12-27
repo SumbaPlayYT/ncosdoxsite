@@ -17,9 +17,10 @@ export default function Header({ lang = "ru" }: { lang?: Lang }) {
   const [isOpen, setIsOpen] = useState(false);
   const home = localePath(lang, "/");
 
-  const navLinks = (["hero", "about", "science", "catalog", "faq", "contacts"] as const).map((id) => ({
+  const navLinks = (["hero", "about", "science", "catalog", "articles", "faq", "contacts"] as const).map((id) => ({
+    id,
     label: ui.nav[id],
-    href: localePath(lang, `/#${id}`),
+    href: localePath(lang, id === "articles" ? "/stati" : `/#${id}`),
   }));
   const leadHref = localePath(lang, "/#lead-form");
 
@@ -41,26 +42,27 @@ export default function Header({ lang = "ru" }: { lang?: Lang }) {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-paper border-b border-ink/15">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div className="flex items-center justify-between h-16 gap-4">
+      <div className="max-w-[1320px] mx-auto px-3 sm:px-8">
+        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
           {/* Wordmark */}
           <Link href={home} className="flex items-center leading-none" aria-label={ui.homeAria}>
-            <span className="font-serif text-[19px] font-semibold tracking-[0.08em] text-ink whitespace-nowrap">
+            <span className="font-serif text-[16px] sm:text-[19px] font-semibold tracking-[0.08em] text-ink whitespace-nowrap">
               COSDOX{" "}
-              <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-clay align-middle">
+              <span className="block mt-1 sm:inline sm:mt-0 font-sans text-[9px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-clay align-middle">
                 {ui.country}
               </span>
             </span>
           </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden xl:flex items-center gap-7 text-[14px]">
+          <nav className="flex items-center gap-3 sm:gap-6 xl:gap-4 text-[13px] sm:text-[14px]">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="link whitespace-nowrap text-ink/80 hover:text-ink"
+                className={`link whitespace-nowrap text-ink/80 hover:text-ink ${
+                  link.id === "articles" || link.id === "faq" ? "py-3" : "hidden xl:inline"
+                }`}
               >
                 {link.label}
               </Link>
@@ -69,7 +71,7 @@ export default function Header({ lang = "ru" }: { lang?: Lang }) {
               href={OFFICIAL_SITE}
               target="_blank"
               rel="noopener noreferrer"
-              className="link whitespace-nowrap text-ink/80 hover:text-ink"
+              className="link hidden xl:inline whitespace-nowrap text-ink/80 hover:text-ink"
             >
               cosdox.co.kr ↗
             </a>
@@ -95,7 +97,7 @@ export default function Header({ lang = "ru" }: { lang?: Lang }) {
 
           {/* Mobile: language + menu toggle */}
           <div className="xl:hidden flex items-center gap-2">
-            <LanguageSwitcher lang={lang} />
+            <LanguageSwitcher lang={lang} className="max-sm:hidden" />
             <button
               onClick={() => setIsOpen((v) => !v)}
               className="-mr-2 p-2 text-ink"
@@ -111,6 +113,7 @@ export default function Header({ lang = "ru" }: { lang?: Lang }) {
       {/* Mobile menu: full screen sheet */}
       {isOpen && (
         <div className="xl:hidden fixed inset-x-0 top-16 bottom-0 bg-paper animate-fade-in flex flex-col px-5 sm:px-8 pb-8 overflow-y-auto">
+          <LanguageSwitcher lang={lang} className="sm:hidden self-start my-3" />
           <nav className="flex flex-col border-t border-ink/15">
             {navLinks.map((link, i) => (
               <Link

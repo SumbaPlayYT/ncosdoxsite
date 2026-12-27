@@ -188,6 +188,21 @@ export default function SeoPageView({ page }: { page: SeoPage | Article }) {
                 </section>
               ))}
 
+              {page.sources && (
+                <section className="border-t border-ink/35 pt-6">
+                  <h2 className="text-2xl tracking-tight">Источники</h2>
+                  <ul className="mt-4 space-y-3 text-[15px] text-ink-2">
+                    {page.sources.map(({ title, href }) => (
+                      <li key={href}>
+                        <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-clay">
+                          {title} ↗
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               {page.faq && page.faq.length > 0 && (
                 <section className="border-t border-ink/35 pt-6">
                   <h2 className="text-2xl sm:text-3xl tracking-tight">Вопросы</h2>
