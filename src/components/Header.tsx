@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "@/components/Icons";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import Cart from "@/components/Cart";
 import { EXPERT_INFO } from "@/config";
 import { localePath, type Lang } from "@/i18n/config";
 import { t } from "@/i18n/ui";
@@ -43,7 +44,7 @@ export default function Header({ lang = "ru" }: { lang?: Lang }) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-paper border-b border-ink/15">
       <div className="max-w-[1320px] mx-auto px-3 sm:px-8">
-        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
+        <div className="flex items-center justify-between h-16 gap-0 sm:gap-3">
           {/* Wordmark */}
           <Link href={home} className="flex items-center leading-none" aria-label={ui.homeAria}>
             <span className="font-serif text-[16px] sm:text-[19px] font-semibold tracking-[0.08em] text-ink whitespace-nowrap">
@@ -54,7 +55,7 @@ export default function Header({ lang = "ru" }: { lang?: Lang }) {
             </span>
           </Link>
 
-          <nav className="flex items-center gap-3 sm:gap-6 xl:gap-4 text-[13px] sm:text-[14px]">
+          <nav className="flex items-center gap-2 min-[375px]:gap-3 sm:gap-6 xl:gap-3 text-[12px] min-[375px]:text-[13px] sm:text-[14px]">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -77,11 +78,12 @@ export default function Header({ lang = "ru" }: { lang?: Lang }) {
             </a>
           </nav>
 
-          <div className="hidden xl:flex items-center gap-5">
+          <Cart lang={lang} />
+          <div className="hidden xl:flex items-center gap-3">
             <LanguageSwitcher lang={lang} />
             <a
               href={`tel:${EXPERT_INFO.phone.replace(/\s/g, "")}`}
-              className="font-mono text-[13px] text-ink/80 hover:text-clay transition-colors whitespace-nowrap"
+              className="hidden min-[1320px]:inline font-mono text-[13px] text-ink/80 hover:text-clay transition-colors whitespace-nowrap"
             >
               {EXPERT_INFO.phone}
             </a>

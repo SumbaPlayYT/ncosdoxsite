@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { AddToCart } from "@/components/Cart";
 import Link from "next/link";
 import { formatPrice, type Product } from "@/config";
 import AccentText from "@/components/AccentText";
@@ -63,8 +64,8 @@ export default function ProductCatalog({ lang = "ru" }: { lang?: Lang }) {
         {/* Grid with hairline gutters */}
         <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-ink/15 border border-ink/15">
           {products.map((product) => (
-            <li key={product.id} className="bg-paper">
-              <Link href={localePath(lang, `/catalog/${product.id}`)} className="group flex flex-col h-full p-3 sm:p-4">
+            <li key={product.id} className="bg-paper flex flex-col min-w-0">
+              <Link href={localePath(lang, `/catalog/${product.id}`)} className="group flex flex-col flex-1 p-3 sm:p-4">
                 <div className="relative aspect-square bg-white overflow-hidden rounded-2xl">
                   <Image
                     src={product.image}
@@ -98,6 +99,7 @@ export default function ProductCatalog({ lang = "ru" }: { lang?: Lang }) {
                   </div>
                 </div>
               </Link>
+              <AddToCart id={product.id} name={product.name} lang={lang} />
             </li>
           ))}
         </ul>

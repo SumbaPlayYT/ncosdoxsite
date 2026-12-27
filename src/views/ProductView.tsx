@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { AddToCart } from "@/components/Cart";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
@@ -173,7 +174,8 @@ export default function ProductView({ lang, id }: { lang: Lang; id: string }) {
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-ink/35 py-5">
                 <p className="font-mono text-2xl tabular-nums">{priceFrom(lang, formatPrice(product.price))}</p>
                 <div className="flex flex-wrap gap-3">
-                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
+                  <AddToCart id={product.id} name={product.name} lang={lang} primary />
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-line">
                     {ui.order} <span aria-hidden>→</span>
                   </a>
                   <Link href={localePath(lang, "/#lead-form")} className="btn btn-line">
@@ -242,8 +244,8 @@ export default function ProductView({ lang, id }: { lang: Lang; id: string }) {
               </div>
               <ul className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-ink/15 border border-ink/15">
                 {relatedProducts.map((item) => (
-                  <li key={item.id} className="bg-paper">
-                    <Link href={localePath(lang, `/catalog/${item.id}`)} className="group flex flex-col h-full p-3 sm:p-4">
+                  <li key={item.id} className="bg-paper flex flex-col min-w-0">
+                    <Link href={localePath(lang, `/catalog/${item.id}`)} className="group flex flex-col flex-1 p-3 sm:p-4">
                       <div className="relative aspect-square bg-white overflow-hidden rounded-2xl">
                         <Image
                           src={item.image}
@@ -263,6 +265,7 @@ export default function ProductView({ lang, id }: { lang: Lang; id: string }) {
                         <span className="text-ink/40 group-hover:text-clay transition-colors" aria-hidden>→</span>
                       </div>
                     </Link>
+                    <AddToCart id={item.id} name={item.name} lang={lang} />
                   </li>
                 ))}
               </ul>
